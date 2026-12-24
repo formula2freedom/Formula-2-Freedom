@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.token.email == "YOUR_EMAIL@gmail.com";
+    }
+    function isApprovedTeacher() {
+      return isOwner() || (
+        request.auth != null &&
+        exists(/databases/$(database)/documents/config/access) &&
+        request.auth.token.email in get(/databases/$(database)/documents/config/access).data.approvedEmails
+      );
+    }
+
+    // Students can read chapter data (like YouTube lecture links), but NEVER write
+    match /chapters/{chapterId} {
+      allow read: if true;
+      allow write: if isApprovedTeacher();
+    }
+
+    // Only the Owner can edit the approved teacher whitelist
+    match /config/access {
+      allow read: if request.auth != null;
+      allow write: if isOwner();
+    }
+  }
+}
