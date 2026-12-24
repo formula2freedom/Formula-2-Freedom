@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula 2 Freedom • Dual Nature of Radiation &amp; Matter (Dark Focus Lab)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+    :root {
+      --bg-page: #070b14;
+      --bg-surface: #0f172a;
+      --bg-subtle: #162033;
+      --bg-card-hover: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --accent: #06b6d4;
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --accent-text: #22d3ee;
+      --adv-bg: rgba(245, 158, 11, 0.12);
+      --adv-border: rgba(245, 158, 11, 0.45);
+      --adv-text: #fbbf24;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .font-mono-eq { font-family: 'JetBrains Mono', monospace; }
+
+    .d-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 0.85rem;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .d-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 0.65rem;
+    }
+
+    .d-muted { color: var(--text-muted); }
+    .d-accent-bg { background-color: var(--accent); color: #041018; }
+    .d-accent-soft { background-color: var(--accent-soft); color: var(--accent-text); }
+    .adv-badge {
+      background-color: var(--adv-bg);
+      border: 1px solid var(--adv-border);
+      color: var(--adv-text);
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(22,32,51,0.95));
+      border: 1px solid #1e293b;
+      border-left: 4px solid var(--accent);
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent);
+      color: #041018;
+      font-weight: 700;
+    }
+    .nav-btn:not(.active) {
+      color: var(--text-muted);
+    }
+    .nav-btn:not(.active):hover {
+      background-color: var(--bg-subtle);
+      color: #ffffff;
+    }
+
+    input[type="range"] { accent-color: var(--accent); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printablePaperArea, #printablePaperArea * { visibility: visible; }
+      #printablePaperArea {
+        position: absolute; left: 0; top: 0; width: 100%;
+        background: #ffffff !important; color: #000000 !important;
+        border: none !important; box-shadow: none !important; padding: 16px;
+      }
+      #printablePaperArea .d-muted { color: #334155 !important; }
+      #printablePaperArea .d-subtle { background: #f1f5f9 !important; color: #000 !important; border-color: #cbd5e1 !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 no-print" style="background-color: rgba(7, 11, 20, 0.92); backdrop-filter: blur(12px);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg d-accent-bg flex items-center justify-center font-black text-sm shadow">F2F</div>
+        <div>
+          <div class="text-sm font-extrabold tracking-tight text-white">Formula 2 Freedom <span class="text-[11px] font-semibold text-cyan-400">Dark Focus Lab</span></div>
+          <div class="text-[11px] d-muted">Class 12 • Ch. 11: Dual Nature of Radiation &amp; Matter</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label class="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-lg adv-badge cursor-pointer select-none">
+          <input id="toggleJeeAdv" type="checkbox" checked class="rounded accent-amber-400 cursor-pointer" />
+          <span>JEE ADV</span>
+        </label>
+        <button id="roleBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 flex items-center gap-1.5 transition">
+          <i data-lucide="shield" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span id="roleBtnLabel">Student View</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Pill Navigation -->
+    <nav class="max-w-7xl mx-auto px-3 sm:px-5 pb-2.5 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-tab="notes" class="nav-btn active text-xs sm:text-sm px-3.5 py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1.5 transition">
+        <i data-lucide="book-open" class="w-4 h-4"></i> Complete Notes
+      </button>
+      <button type="button" data-tab="sim" class="nav-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1.5 transition">
+        <i data-lucide="atom" class="w-4 h-4"></i> 2 Live Labs
+      </button>
+      <button type="button" data-tab="practice" class="nav-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1.5 transition">
+        <i data-lucide="list-checks" class="w-4 h-4"></i> Question Bank <span id="navQCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">60</span>
+      </button>
+      <button type="button" data-tab="exam" class="nav-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1.5 transition">
+        <i data-lucide="timer" class="w-4 h-4"></i> Mock Exam
+      </button>
+      <button type="button" data-tab="lectures" class="nav-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1.5 transition">
+        <i data-lucide="youtube" class="w-4 h-4"></i> Video Lectures
+      </button>
+      <button type="button" data-tab="builder" class="nav-btn text-xs sm:text-sm px-3.5 py-1.5 rounded-lg whitespace-nowrap flex items-center gap-1.5 transition">
+        <i data-lucide="file-plus-2" class="w-4 h-4"></i> Paper Builder <span id="navCartCount" class="text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-5 space-y-5">
+
+    <!-- Hero Summary Strip -->
+    <section class="d-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full d-accent-soft">Zero-Book-Needed Chapter Hub</span>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">NEET • JEE Main • MHT-CET</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full adv-badge">+ JEE ADVANCED Tagged</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Dual Nature of Radiation and Matter</h1>
+        <p class="text-xs sm:text-sm d-muted mt-1 max-w-2xl">
+          Full textbook-grade theory, worked examples, 2 interactive physics labs, 60 deduplicated questions (Shree Balaji + Med Easy 2.0 + Cengage, typos fixed), YouTube lecture hub, and Owner Paper Builder.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5 shrink-0">
+        <div class="d-subtle px-3 py-2 text-center">
+          <div class="text-lg font-extrabold text-cyan-400" id="statUnique">60</div>
+          <div class="text-[11px] d-muted">Cleaned Qs</div>
+        </div>
+        <div class="d-subtle px-3 py-2 text-center">
+          <div class="text-lg font-extrabold text-emerald-400">2</div>
+          <div class="text-[11px] d-muted">Live Labs</div>
+        </div>
+        <div class="d-subtle px-3 py-2 text-center">
+          <div class="text-lg font-extrabold text-amber-400" id="statUsed">0</div>
+          <div class="text-[11px] d-muted">Used in Papers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: COMPLETE TEXTBOOK-GRADE NOTES ==================== -->
+    <section id="tab-notes" class="tab-panel space-y-5">
+      <!-- Quick Jump + Formula Only Switch -->
+      <div class="d-card p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <a href="#n-intro" class="px-2.5 py-1 rounded-lg d-subtle hover:text-cyan-300">1. Emission</a>
+          <a href="#n-exp" class="px-2.5 py-1 rounded-lg d-subtle hover:text-cyan-300">2. Experiments &amp; Graphs</a>
+          <a href="#n-einstein" class="px-2.5 py-1 rounded-lg d-subtle hover:text-cyan-300">3. Einstein &amp; Examples</a>
+          <a href="#n-photon" class="px-2.5 py-1 rounded-lg d-subtle hover:text-cyan-300">4. Photons &amp; Pressure</a>
+          <a href="#n-matter" class="px-2.5 py-1 rounded-lg d-subtle hover:text-cyan-300">5. Matter Waves</a>
+          <a href="#n-adv" class="px-2.5 py-1 rounded-lg adv-badge adv-only">6. JEE ADVANCED</a>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs font-bold">
+          <button type="button" id="notesViewAll" class="px-3 py-1 rounded-lg d-accent-bg">Full Textbook</button>
+          <button type="button" id="notesViewFormulas" class="px-3 py-1 rounded-lg d-subtle d-muted">Formula Sheet</button>
+        </div>
+      </div>
+
+      <!-- 1. Introduction & Electron Emission -->
+      <article id="n-intro" class="d-card p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-extrabold text-white">1. Introduction, Historical Timeline &amp; Electron Emission</h2>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full d-accent-soft">Core Syllabus</span>
+        </div>
+        <div class="notes-prose text-sm text-slate-300 space-y-3 leading-relaxed">
+          <p>Classical physics cleanly separated <strong>waves</strong> (interference, diffraction, polarization) from <strong>particles</strong> (localized mass and momentum). Quantum physics revealed that both radiation and matter exhibit <strong>wave–particle duality</strong>—which aspect you observe depends on the experiment.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+            <div class="d-subtle p-3"><strong class="text-cyan-400">Newton (Corpuscular):</strong> Light as particles; explains reflection &amp; refraction.</div>
+            <div class="d-subtle p-3"><strong class="text-cyan-400">Huygens (Wave Theory):</strong> Mechanical wave in ether; explains diffraction &amp; interference.</div>
+            <div class="d-subtle p-3"><strong class="text-cyan-400">Maxwell (EM Theory):</strong> Non-mechanical transverse EM wave; needs no medium.</div>
+            <div class="d-subtle p-3"><strong class="text-cyan-400">Hertz (1887) &amp; Lenard:</strong> Discovered &amp; experimentally mapped photoelectric emission.</div>
+            <div class="d-subtle p-3"><strong class="text-cyan-400">Einstein (1905):</strong> Explained photoelectric effect using Planck's light quanta (photons).</div>
+            <div class="d-subtle p-3"><strong class="text-cyan-400">de Broglie (1924):</strong> Matter waves (&lambda; = h/p); confirmed by Davisson–Germer &amp; G.P. Thomson.</div>
+          </div>
+          <p><strong>Free Electrons &amp; Work Function (&phi;<sub>0</sub>):</strong> In metals, outer electrons move freely inside the lattice but cannot escape the surface because leaving creates a net positive pull behind them. The minimum energy needed to just liberate an electron from the metal surface is the <strong>work function (&phi;<sub>0</sub>)</strong>, measured in electron-volts (<strong>1 eV = 1.6 &times; 10<sup>&minus;19</sup> J</strong>). It depends on the <em>nature of the metal, surface purity, and temperature</em> (decreases slightly as temperature rises). <strong>Lowest &phi;<sub>0</sub>:</strong> Cesium (2.14 eV — most photosensitive). <strong>Highest &phi;<sub>0</sub>:</strong> Platinum (5.65 eV).</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="d-subtle p-3"><div class="font-bold text-white mb-1">(i) Thermionic Emission</div>Heating a metal supplies thermal energy so free electrons overcome &phi;<sub>0</sub> (e.g., hot filament in electron gun).</div>
+            <div class="d-subtle p-3"><div class="font-bold text-white mb-1">(ii) Field Emission</div>Applying a very strong electric field (~10<sup>8</sup> V/m) pulls electrons out of the surface (e.g., spark plugs).</div>
+            <div class="d-subtle p-3"><div class="font-bold text-white mb-1">(iii) Photoelectric Emission</div>Illuminating a metal with light of frequency &nu; &ge; &nu;<sub>0</sub> ejects photoelectrons instantaneously.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Experimental Study, Failure of Wave Theory, Graphs & Photocell -->
+      <article id="n-exp" class="d-card p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-extrabold text-white">2. Hallwachs–Lenard Experiment, Failure of Wave Theory &amp; All 6 Graphs</h2>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full d-accent-soft">High Weightage</span>
+        </div>
+        <div class="notes-prose text-sm text-slate-300 space-y-3 leading-relaxed">
+          <p><strong>Experimental Apparatus:</strong> An evacuated glass tube contains a photosensitive emitter plate (Cathode <em>C</em>) and collector plate (Anode <em>A</em>). Light enters through a <strong>quartz window</strong> (because ordinary glass absorbs UV light). A commutator and potential divider let us make <em>A</em> either positive (accelerating) or negative (retarding) relative to <em>C</em>, while a microammeter (&mu;A) records photocurrent.</p>
+          <p><strong>Key Definitions:</strong> <strong>Saturation Current</strong> is the maximum photocurrent reached when every emitted photoelectron is collected by plate <em>A</em>. <strong>Stopping Potential (V<sub>0</sub>)</strong> is the minimum negative (retarding) anode potential that stops even the fastest photoelectrons, reducing photocurrent to zero: <span class="font-mono-eq text-cyan-300">K<sub>max</sub> = eV<sub>0</sub></span>. Emitted electrons have energies ranging continuously from <strong>0 to K<sub>max</sub></strong> because deeper electrons lose energy in lattice collisions before escaping.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="d-subtle p-3.5 space-y-1.5">
+              <div class="font-bold text-cyan-400 uppercase">4 Experimental Laws (Lenard)</div>
+              <p>1. For &nu; &ge; &nu;<sub>0</sub>, <strong>photocurrent &prop; intensity (I)</strong>.</p>
+              <p>2. <strong>Saturation current &prop; intensity</strong>, but <strong>stopping potential V<sub>0</sub> is independent of intensity</strong>.</p>
+              <p>3. Below <strong>threshold frequency &nu;<sub>0</sub></strong> (or above &lambda;<sub>0</sub>), <strong>zero emission</strong> occurs regardless of intensity. Above &nu;<sub>0</sub>, V<sub>0</sub> and K<sub>max</sub> increase linearly with &nu;.</p>
+              <p>4. Emission is <strong>instantaneous (~10<sup>&minus;9</sup> s or less)</strong> even for very dim light.</p>
+            </div>
+            <div class="d-subtle p-3.5 space-y-1.5">
+              <div class="font-bold text-rose-400 uppercase">3 Reasons Classical Wave Theory Failed</div>
+              <p>1. Wave theory predicts larger amplitude (higher intensity) transfers more energy per electron, so K<sub>max</sub> should grow with I — <em>contradicts experiment</em>.</p>
+              <p>2. Wave theory predicts any frequency should eject electrons if intense enough — <em>cannot explain threshold frequency &nu;<sub>0</sub></em>.</p>
+              <p>3. Continuous wavefront absorption over millions of atoms would take hours for one electron to accumulate &phi;<sub>0</sub> — <em>contradicts instantaneous emission</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Standard Graphs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="d-subtle p-2.5 text-center">
+            <svg viewBox="0 0 130 90" class="w-full h-20">
+              <line x1="22" y1="75" x2="120" y2="75" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="75" x2="22" y2="10" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="75" x2="110" y2="16" stroke="#22d3ee" stroke-width="2.4"/>
+              <text x="110" y="87" font-size="9" fill="#94a3b8">I</text>
+              <text x="5" y="16" font-size="9" fill="#94a3b8">i</text>
+            </svg>
+            <div class="text-[11px] font-semibold text-slate-200">i &prop; Intensity</div>
+          </div>
+          <div class="d-subtle p-2.5 text-center">
+            <svg viewBox="0 0 130 90" class="w-full h-20">
+              <line x1="10" y1="75" x2="122" y2="75" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="65" y1="75" x2="65" y2="10" stroke="#64748b" stroke-width="1.4"/>
+              <path d="M 28 75 Q 52 55 72 44 L 118 44" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+              <path d="M 28 75 Q 52 34 72 22 L 118 22" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
+              <text x="18" y="87" font-size="8" fill="#fbbf24">&minus;V₀</text>
+              <text x="95" y="18" font-size="8" fill="#22d3ee">I₂&gt;I₁</text>
+            </svg>
+            <div class="text-[11px] font-semibold text-slate-200">Same &nu;, Diff I</div>
+          </div>
+          <div class="d-subtle p-2.5 text-center">
+            <svg viewBox="0 0 130 90" class="w-full h-20">
+              <line x1="10" y1="75" x2="122" y2="75" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="76" y1="75" x2="76" y2="10" stroke="#64748b" stroke-width="1.4"/>
+              <path d="M 50 75 Q 64 40 80 30 L 118 30" fill="none" stroke="#34d399" stroke-width="1.8"/>
+              <path d="M 20 75 Q 52 34 80 30 L 118 30" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
+              <text x="12" y="87" font-size="8" fill="#fbbf24">&minus;V₀₂</text>
+              <text x="44" y="87" font-size="8" fill="#34d399">&minus;V₀₁</text>
+            </svg>
+            <div class="text-[11px] font-semibold text-slate-200">Same I, Diff &nu;</div>
+          </div>
+          <div class="d-subtle p-2.5 text-center">
+            <svg viewBox="0 0 130 90" class="w-full h-20">
+              <line x1="22" y1="58" x2="120" y2="58" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="86" x2="22" y2="8" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="80" x2="50" y2="58" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <line x1="50" y1="58" x2="112" y2="14" stroke="#22d3ee" stroke-width="2.4"/>
+              <text x="48" y="70" font-size="8" fill="#94a3b8">&nu;₀</text>
+              <text x="112" y="70" font-size="9" fill="#94a3b8">&nu;</text>
+              <text x="4" y="16" font-size="9" fill="#94a3b8">V₀</text>
+            </svg>
+            <div class="text-[11px] font-semibold text-slate-200">V₀ vs &nu; (h/e)</div>
+          </div>
+          <div class="d-subtle p-2.5 text-center">
+            <svg viewBox="0 0 130 90" class="w-full h-20">
+              <line x1="22" y1="75" x2="120" y2="75" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="75" x2="22" y2="10" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="36" x2="114" y2="36" stroke="#34d399" stroke-width="2.4"/>
+              <text x="110" y="87" font-size="9" fill="#94a3b8">I</text>
+              <text x="4" y="16" font-size="9" fill="#94a3b8">V₀</text>
+            </svg>
+            <div class="text-[11px] font-semibold text-slate-200">V₀ Indep. of I</div>
+          </div>
+          <div class="d-subtle p-2.5 text-center">
+            <svg viewBox="0 0 130 90" class="w-full h-20">
+              <line x1="22" y1="75" x2="120" y2="75" stroke="#64748b" stroke-width="1.4"/>
+              <line x1="22" y1="75" x2="22" y2="10" stroke="#64748b" stroke-width="1.4"/>
+              <path d="M 34 14 Q 44 60 112 72" fill="none" stroke="#f472b6" stroke-width="2.4"/>
+              <text x="110" y="87" font-size="9" fill="#94a3b8">&lambda;</text>
+              <text x="4" y="16" font-size="9" fill="#94a3b8">V₀</text>
+            </svg>
+            <div class="text-[11px] font-semibold text-slate-200">V₀ vs &lambda; (Hyp.)</div>
+          </div>
+        </div>
+
+        <div class="notes-prose d-subtle p-3.5 text-xs text-slate-300">
+          <strong class="text-white">Photocell ("Electric Eye"):</strong> Semi-cylindrical photosensitive emitter <em>C</em> + wire-loop collector <em>A</em> in an evacuated quartz/glass bulb. Converts light-intensity changes into proportional photocurrent. <strong>Uses:</strong> (1) Automatic street-light switching at dusk/dawn, (2) Counting objects/people interrupting a beam, (3) Traffic-signal violation alarms, (4) Burglar alarms, (5) Fire &amp; smoke detectors.
+        </div>
+      </article>
+
+      <!-- 3. Einstein's Equation, Exam Traps & Worked Examples -->
+      <article id="n-einstein" class="d-card p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-extrabold text-white">3. Einstein's Photoelectric Equation, Shortcuts &amp; Worked Examples</h2>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full d-accent-soft">Must-Master Formulas</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <div class="formula-box">
+            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">Einstein's Equation (Energy Conservation)</div>
+            <div class="font-mono-eq font-bold text-white">h&nu; = &phi;<sub>0</sub> + K<sub>max</sub> = h&nu;<sub>0</sub> + eV<sub>0</sub></div>
+            <div class="font-mono-eq text-xs d-muted mt-1">K<sub>max</sub> = hc(1/&lambda; &minus; 1/&lambda;<sub>0</sub>) = 12400(1/&lambda; &minus; 1/&lambda;<sub>0</sub>) eV [&lambda; in &Aring;]</div>
+          </div>
+          <div class="formula-box">
+            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">Linear Graph Slopes &amp; Intercepts</div>
+            <div class="font-mono-eq text-xs text-white space-y-0.5">
+              <div>V<sub>0</sub> = (h/e)&nu; &minus; (&phi;<sub>0</sub>/e) &nbsp;&rarr; Slope = <strong>h/e</strong> (same for all metals!)</div>
+              <div>V<sub>0</sub> = (hc/e)(1/&lambda;) &minus; (&phi;<sub>0</sub>/e) &nbsp;&rarr; Slope = <strong>hc/e</strong></div>
+              <div>(eV<sub>0</sub> + &phi;<sub>0</sub>)&lambda; = hc = const &rarr; V<sub>0</sub> vs &lambda; is hyperbola</div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">Frequency Scaling &amp; Point-Source Law</div>
+            <div class="font-mono-eq text-xs text-white space-y-0.5">
+              <div>If &nu; &rarr; n&nu;: <strong>K<sub>2</sub> = nK<sub>1</sub> + (n &minus; 1)&phi;<sub>0</sub></strong> (more than n times!)</div>
+              <div>Point source shifted d &rarr; 2d: <strong>V<sub>0</sub> same, i &rarr; i/4</strong></div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">Quantum Efficiency (&eta;) &amp; Golden Chain</div>
+            <div class="font-mono-eq text-xs text-white space-y-0.5">
+              <div>&eta; = (n<sub>electrons</sub> / n<sub>photons</sub>) &approx; 10<sup>&minus;3</sup> to 10<sup>&minus;4</sup></div>
+              <div>I &prop; n<sub>ph</sub> &prop; n<sub>e</sub> &prop; i<sub>sat</sub> &nbsp;|&nbsp; &nu; &prop; E<sub>ph</sub> &prop; K<sub>max</sub> &prop; V<sub>0</sub></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Examples -->
+        <div class="notes-prose space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-400">Solved Examples (From Your Books)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="d-subtle p-3.5 space-y-1">
+              <div class="font-bold text-white">Ex. 1 — Finding &phi;<sub>0</sub> &amp; &nu;<sub>0</sub> (Shree Balaji)</div>
+              <p class="d-muted">Light of &lambda; = 1980 &Aring; gives stopping potential V<sub>s</sub> = 2.5 V. Find K<sub>max</sub>, &phi;<sub>0</sub>, and &nu;<sub>0</sub>.</p>
+              <p class="text-slate-200 font-mono-eq">K<sub>max</sub> = 2.5 eV; E = 12400/1980 = 6.26 eV &rArr; &phi;<sub>0</sub> = 3.76 eV &rArr; &nu;<sub>0</sub> = &phi;<sub>0</sub>/h &approx; 9.1 &times; 10<sup>14</sup> Hz.</p>
+            </div>
+            <div class="d-subtle p-3.5 space-y-1">
+              <div class="font-bold text-white">Ex. 2 — Superposed Wave Equation (Shree Balaji)</div>
+              <p class="d-muted">E = 100[sin(5&times;10<sup>15</sup>t) + sin(8&times;10<sup>15</sup>t)] V/m falls on &phi; = 2.0 eV. Find K<sub>max</sub>.</p>
+              <p class="text-slate-200 font-mono-eq">Max &nu; = &omega;<sub>max</sub>/(2&pi;) = 8&times;10<sup>15</sup>/(2&pi;). E<sub>max</sub> = h&nu; = 5.27 eV &rArr; K<sub>max</sub> = 5.27 &minus; 2.0 = 3.27 eV.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Particle Nature of Light & Radiation Pressure -->
+      <article id="n-photon" class="d-card p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-extrabold text-white">4. Photon Properties, Relativistic Energy &amp; Radiation Pressure</h2>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full d-accent-soft">Core + JEE Adv</span>
+        </div>
+        <div class="notes-prose text-sm text-slate-300 space-y-2 leading-relaxed">
+          <p><strong>10 Essential Photon Facts:</strong> (1) Discrete energy packet <em>E = h&nu; = hc/&lambda;</em>; (2) Momentum <em>p = h/&lambda; = E/c</em>; (3) Speed in vacuum <em>c = 1/&radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>)</em>, in medium <em>v = c/&radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>)</em>; (4) Increasing intensity at fixed &lambda; increases <em>only</em> photon count, never energy per photon; (5) Electrically neutral (no E/B deflection); (6) In collisions, total E &amp; p are conserved, photon count is not; (7) Rest mass <em>m<sub>0</sub> = 0</em>, moving mass <em>m = h/(&lambda;c) = E/c<sup>2</sup></em>; (8) Relative speed between two photons in vacuum is always <em>c</em> (STR); (9) Particle rest energies: <strong>e<sup>&minus;</sup> = 0.511 MeV, p = 938 MeV, n = 940 MeV</strong>; (10) Relativistic total energy: <span class="font-mono-eq text-cyan-300">E = &radic;(m<sub>0</sub><sup>2</sup>c<sup>4</sup> + p<sup>2</sup>c<sup>2</sup>)</span>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+          <div class="formula-box">
+            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">Photon Rate &amp; Flux</div>
+            <div class="font-mono-eq text-xs text-white space-y-1">
+              <div>Rate: <strong>n/t = P&lambda; / hc</strong></div>
+              <div>Flux: <strong>&phi; = I&lambda; / hc = n / (4&pi;r<sup>2</sup>)</strong></div>
+              <div>hc = 1.98&times;10<sup>&minus;25</sup> J&middot;m &approx; 12400 eV&middot;&Aring;</div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="text-xs font-bold uppercase text-cyan-400 mb-1">Normal Radiation Pressure</div>
+            <div class="font-mono-eq text-xs text-white space-y-1">
+              <div>Absorber (a=1): <strong>P = I/c, F = P<sub>beam</sub>/c</strong></div>
+              <div>Reflector (r=1): <strong>P = 2I/c, F = 2P<sub>beam</sub>/c</strong></div>
+              <div>General: <strong>P = (I/c)(1 + r) = (I/c)(2 &minus; a)</strong></div>
+            </div>
+          </div>
+          <div class="formula-box adv-only adv-badge" style="border-left-width:4px;">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold uppercase">Oblique Incidence</span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20">JEE ADVANCED</span>
+            </div>
+            <div class="font-mono-eq text-xs space-y-1">
+              <div>Reflecting at angle &theta;: <strong>P = (2I/c)cos<sup>2</sup>&theta;</strong></div>
+              <div>Absorbing at angle &theta;: <strong>F = (IA/c)cos&theta;</strong> along beam</div>
+              <div>Normal component: <strong>P<sub>&perp;</sub> = (I/c)(1+r)cos<sup>2</sup>&theta;</strong></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Wave Nature of Matter -->
+      <article id="n-matter" class="d-card p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-extrabold text-white">5. Wave Nature of Matter — Complete de Broglie Mind Map</h2>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full d-accent-soft">Core Syllabus</span>
+        </div>
+        <div class="notes-prose text-sm text-slate-300 space-y-2 leading-relaxed">
+          <p><strong>Characteristics of Matter Waves:</strong> (1) Independent of charge/material (neutrons &amp; atoms have matter waves too); (2) Not electromagnetic (EM waves come only from accelerated charges); (3) Can propagate in vacuum (non-mechanical probability waves); (4) Macroscopic objects have &lambda; ~ 10<sup>&minus;34</sup> m (unobservable); (5) Electron microscope achieves ~1000&times; finer resolution than optical microscopes; (6) <strong>Phase velocity</strong> v<sub>p</sub> = &omega;/k = c<sup>2</sup>/v (&gt; c), while <strong>Group velocity</strong> v<sub>g</sub> = d&omega;/dk = v (equals particle speed, never exceeds c); (7) <strong>Bohr Quantization:</strong> Only circular orbits with circumference <strong>2&pi;r = n&lambda;</strong> form stable standing matter waves (n = number of de Broglie wavelengths in n<sup>th</sup> orbit). <em>Corrected constant: k<sub>B</sub> = 1.38 &times; 10<sup>&minus;23</sup> J/K.</em></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="formula-box">
+            <div class="font-bold text-cyan-400 uppercase mb-1">Core Forms</div>
+            <div class="font-mono-eq text-white space-y-1">
+              <div>&lambda; = h/p = h/(mv)</div>
+              <div>&lambda; = h / &radic;(2mK)</div>
+              <div>&lambda; = h / &radic;(2mqV)</div>
+              <div class="text-amber-300">Relat.: h&radic;(1&minus;v<sup>2</sup>/c<sup>2</sup>)/(m<sub>0</sub>v)</div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="font-bold text-cyan-400 uppercase mb-1">Charged Shortcuts (in &Aring;)</div>
+            <div class="font-mono-eq text-white space-y-1">
+              <div>Electron: <strong>12.27 / &radic;V</strong></div>
+              <div>Proton: <strong>0.286 / &radic;V</strong></div>
+              <div>Deuteron: <strong>0.202 / &radic;V</strong></div>
+              <div>&alpha;-particle: <strong>0.101 / &radic;V</strong></div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="font-bold text-cyan-400 uppercase mb-1">Thermal &amp; Gas</div>
+            <div class="font-mono-eq text-white space-y-1">
+              <div>Gas: <strong>h / &radic;(3mk<sub>B</sub>T)</strong></div>
+              <div>Using C<sub>rms</sub>: <strong>h / (mC<sub>rms</sub>)</strong></div>
+              <div>Thermal n<sup>0</sup>: <strong>30.835 / &radic;T &Aring;</strong></div>
+              <div>&lambda; &prop; 1/&radic;T</div>
+            </div>
+          </div>
+          <div class="formula-box">
+            <div class="font-bold text-cyan-400 uppercase mb-1">Fields &amp; Bohr Orbit</div>
+            <div class="font-mono-eq text-white space-y-1">
+              <div>Rest in E-field: <strong>h / (qEt)</strong></div>
+              <div>In B-field: <strong>h / (qRB)</strong></div>
+              <div>Bohr orbit: <strong>2&pi;r = n&lambda;</strong></div>
+              <div>H-atom n<sup>th</sup>: <strong>nh/&radic;(2m&middot;13.6eV)</strong></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. JEE ADVANCED Deep & Extended Topics -->
+      <article id="n-adv" class="d-card p-5 space-y-4 adv-only" style="border-color: var(--adv-border);">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-extrabold text-amber-300">6. Deep &amp; Extended Topics</h2>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full adv-badge">JEE ADVANCED</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="d-subtle p-3.5 space-y-1.5">
+            <div class="font-bold text-amber-300">6.1 Compton Effect</div>
+            <div class="font-mono-eq text-white">&Delta;&lambda; = &lambda;<sub>f</sub> &minus; &lambda;<sub>i</sub> = (h/m<sub>0</sub>c)(1 &minus; cos&phi;)</div>
+            <p class="d-muted">&lambda;<sub>c</sub> = 2.426 pm (0.02426 &Aring;); max shift at &phi;=180&deg; is 2&lambda;<sub>c</sub> = 4.85 pm. Significant only for X-rays scattering off free electrons.</p>
+          </div>
+          <div class="d-subtle p-3.5 space-y-1.5">
+            <div class="font-bold text-amber-300">6.2 Pair Production &amp; Annihilation</div>
+            <div class="font-mono-eq text-white">&gamma; &rarr; e<sup>&minus;</sup> + e<sup>+</sup> (E<sub>min</sub> = 1.02 MeV)</div>
+            <p class="d-muted">Requires a nearby heavy nucleus to conserve linear momentum (cannot occur in vacuum). Inverse: e<sup>+</sup> + e<sup>&minus;</sup> &rarr; 2&gamma; (0.511 MeV each if at rest).</p>
+          </div>
+          <div class="d-subtle p-3.5 space-y-1.5">
+            <div class="font-bold text-amber-300">6.3 Photons &amp; Gravity</div>
+            <div class="font-mono-eq text-white">&Delta;&nu; / &nu; = gH / c<sup>2</sup></div>
+            <p class="d-muted">Equivalence principle gives photon gravitational mass h&nu;/c<sup>2</sup>. Falling height H increases frequency (blue-shift), verified by Pound–Rebka (1960).</p>
+          </div>
+          <div class="d-subtle p-3.5 space-y-1.5">
+            <div class="font-bold text-amber-300">6.4 X-Rays &amp; Moseley's Law</div>
+            <div class="font-mono-eq text-white">&lambda;<sub>min</sub> = hc/(eV<sub>0</sub>) &nbsp;|&nbsp; &radic;&nu; = a(Z &minus; b)</div>
+            <p class="d-muted">Inverse photoelectric effect. Continuous (bremsstrahlung) + Characteristic peaks (K<sub>&alpha;</sub>, K<sub>&beta;</sub>). Intensity &prop; filament current; hardness (&lambda;<sub>min</sub>) &prop; 1/V<sub>0</sub>.</p>
+          </div>
+          <div class="d-subtle p-3.5 space-y-1.5">
+            <div class="font-bold text-amber-300">6.5 Davisson–Germer &amp; Bragg's Law</div>
+            <div class="font-mono-eq text-white">2d sin&theta; = n&lambda;</div>
+            <p class="d-muted">54 V electrons diffracted from Ni crystal (d = 0.91 &Aring;) peaked at scattering angle &phi; = 50&deg; (&theta; = 65&deg;), giving &lambda; = 1.65 &Aring; vs de Broglie 1.67 &Aring;.</p>
+          </div>
+          <div class="d-subtle p-3.5 space-y-1.5">
+            <div class="font-bold text-amber-300">6.6 Wave Packets &amp; Uncertainty</div>
+            <div class="font-mono-eq text-white">&Delta;x&middot;&Delta;p &ge; h/(4&pi;) &nbsp;|&nbsp; &Delta;E&middot;&Delta;t &ge; &hbar;/2</div>
+            <p class="d-muted">A moving particle is a localized wave packet (superposition of wavelengths). Knowing momentum exactly (&Delta;p = 0) spreads position infinitely (&Delta;x &rarr; &infin;).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 2 LIVE INTERACTIVE LABS ==================== -->
+    <section id="tab-sim" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="labTab1" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold d-accent-bg flex items-center gap-1.5">
+          <i data-lucide="zap" class="w-4 h-4"></i> Lab 1: Photoelectric Effect &amp; I–V Curve
+        </button>
+        <button type="button" id="labTab2" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold d-subtle d-muted flex items-center gap-1.5">
+          <i data-lucide="waves" class="w-4 h-4"></i> Lab 2: de Broglie, Bohr Orbit &amp; Wave Packet
+        </button>
+      </div>
+
+      <!-- LAB 1: PHOTOELECTRIC EFFECT -->
+      <div id="labPanel1" class="d-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Lab 1: Interactive Photoelectric Effect</h2>
+            <p class="text-xs d-muted">Test threshold wavelength, stopping potential, and why intensity affects current but not K<sub>max</sub>.</p>
+          </div>
+          <button id="simResetBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg d-subtle hover:bg-slate-700">Reset Lab</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="relative rounded-xl overflow-hidden border border-slate-700" style="background:#040812; height:290px;">
+              <canvas id="peCanvas" class="w-full h-full block"></canvas>
+              <div id="simStatusBadge" class="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Emission Active</div>
+            </div>
+            <div class="d-subtle p-3">
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Live Photocurrent (I) vs. Anode Voltage (V)</span>
+                <span class="text-amber-400">Amber dot = Current V</span>
+              </div>
+              <div class="relative" style="height:150px;">
+                <canvas id="ivCanvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="d-subtle p-3.5 space-y-3">
+              <div>
+                <label for="simMetal" class="block text-xs font-bold uppercase d-muted mb-1">Cathode Metal</label>
+                <select id="simMetal" class="w-full text-sm font-semibold px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                  <option value="2.14">Cesium (Cs) — &phi; = 2.14 eV</option>
+                  <option value="2.30">Potassium (K) — &phi; = 2.30 eV</option>
+                  <option value="2.75">Sodium (Na) — &phi; = 2.75 eV</option>
+                  <option value="4.70">Silver (Ag) — &phi; = 4.70 eV</option>
+                  <option value="5.65">Platinum (Pt) — &phi; = 5.65 eV</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><label for="simLambda">Wavelength (&lambda;)</label><span class="font-mono-eq text-cyan-300" id="valLambda">350 nm</span></div>
+                <input id="simLambda" type="range" min="150" max="700" value="350" step="5" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><label for="simIntensity">Intensity (I)</label><span class="font-mono-eq text-cyan-300" id="valIntensity">70%</span></div>
+                <input id="simIntensity" type="range" min="10" max="100" value="70" step="5" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><label for="simVoltage">Anode Voltage (V)</label><span class="font-mono-eq text-cyan-300" id="valVoltage">+1.50 V</span></div>
+                <input id="simVoltage" type="range" min="-6" max="6" value="1.5" step="0.1" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="d-subtle p-3"><div class="d-muted">Photon Energy</div><div class="font-mono-eq text-base font-bold text-white mt-0.5" id="outEnergy">3.54 eV</div></div>
+              <div class="d-subtle p-3"><div class="d-muted">Max KE (K<sub>max</sub>)</div><div class="font-mono-eq text-base font-bold text-emerald-400 mt-0.5" id="outKmax">1.40 eV</div></div>
+              <div class="d-subtle p-3"><div class="d-muted">Stopping V<sub>0</sub></div><div class="font-mono-eq text-base font-bold text-amber-400 mt-0.5" id="outV0">1.40 V</div></div>
+              <div class="d-subtle p-3"><div class="d-muted">Threshold &lambda;<sub>0</sub></div><div class="font-mono-eq text-base font-bold text-white mt-0.5" id="outLambda0">579 nm</div></div>
+              <div class="d-subtle p-3 col-span-2 flex justify-between items-center">
+                <span class="d-muted font-semibold">Photocurrent (&mu;A)</span>
+                <span class="font-mono-eq text-lg font-extrabold text-cyan-400" id="outCurrent">49.0 &mu;A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: DE BROGLIE, BOHR STANDING WAVE & WAVE PACKET -->
+      <div id="labPanel2" class="hidden d-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Lab 2: de Broglie Matter-Wave &amp; Wave-Packet Visualizer</h2>
+            <p class="text-xs d-muted">Switch between Accelerated Matter Waves, Bohr Standing-Wave Orbits (2&pi;r = n&lambda;), and Heisenberg Wave Packets.</p>
+          </div>
+          <div class="flex gap-1.5 text-xs font-bold">
+            <button type="button" data-db-mode="particle" class="db-mode-btn px-3 py-1.5 rounded-lg d-accent-bg">Matter Wave</button>
+            <button type="button" data-db-mode="bohr" class="db-mode-btn px-3 py-1.5 rounded-lg d-subtle d-muted">Bohr Orbit</button>
+            <button type="button" data-db-mode="packet" class="db-mode-btn px-3 py-1.5 rounded-lg d-subtle d-muted">Wave Packet (ADV)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8">
+            <div class="relative rounded-xl overflow-hidden border border-slate-700" style="background:#040812; height:320px;">
+              <canvas id="dbCanvas" class="w-full h-full block"></canvas>
+              <div id="dbCaption" class="absolute bottom-3 left-3 text-xs font-mono-eq px-2.5 py-1 rounded bg-slate-900/85 text-cyan-300 border border-slate-700">
+                λ = 1.23 Å (comparable to Ni crystal spacing 0.91 Å)
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-3">
+            <!-- Mode 1 Controls -->
+            <div id="dbCtrlParticle" class="d-subtle p-3.5 space-y-3">
+              <div>
+                <label for="dbParticle" class="block text-xs font-bold uppercase d-muted mb-1">Particle Type</label>
+                <select id="dbParticle" class="w-full text-sm font-semibold px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+                  <option value="electron">Electron (12.27 / &radic;V &Aring;)</option>
+                  <option value="proton">Proton (0.286 / &radic;V &Aring;)</option>
+                  <option value="deuteron">Deuteron (0.202 / &radic;V &Aring;)</option>
+                  <option value="alpha">&alpha;-particle (0.101 / &radic;V &Aring;)</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><label for="dbVoltage">Accelerating Voltage (V)</label><span class="font-mono-eq text-cyan-300" id="dbValV">100 V</span></div>
+                <input id="dbVoltage" type="range" min="10" max="1000" value="100" step="10" class="w-full" />
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800"><div class="d-muted">de Broglie &lambda;</div><div class="font-mono-eq font-bold text-cyan-400 text-sm" id="dbOutLambda">1.227 &Aring;</div></div>
+                <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800"><div class="d-muted">Kinetic Energy</div><div class="font-mono-eq font-bold text-emerald-400 text-sm" id="dbOutKE">100 eV</div></div>
+              </div>
+            </div>
+
+            <!-- Mode 2 Controls (Bohr) -->
+            <div id="dbCtrlBohr" class="hidden d-subtle p-3.5 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><label for="dbOrbitN">Principal Quantum Number (n)</label><span class="font-mono-eq text-cyan-300" id="dbValN">n = 4</span></div>
+                <input id="dbOrbitN" type="range" min="1" max="6" value="4" step="0.5" class="w-full" />
+              </div>
+              <p class="text-xs d-muted leading-relaxed">Try half-integer values (like <strong>3.5</strong>) vs integers (<strong>3, 4, 5</strong>) to see destructive interference vs. stable quantized Bohr standing waves (<strong>2&pi;r = n&lambda;</strong>).</p>
+              <div id="dbBohrStatus" class="text-xs font-bold px-3 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Stable Standing Wave (Allowed Orbit)</div>
+            </div>
+
+            <!-- Mode 3 Controls (Wave Packet) -->
+            <div id="dbCtrlPacket" class="hidden d-subtle p-3.5 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><label for="dbSpread">Momentum Spread (&Delta;p / Modes)</label><span class="font-mono-eq text-amber-300" id="dbValSpread">12 modes</span></div>
+                <input id="dbSpread" type="range" min="1" max="25" value="12" step="1" class="w-full" />
+              </div>
+              <p class="text-xs d-muted leading-relaxed">Adding more wavelengths (&Delta;p &uarr;) localizes the particle tightly (&Delta;x &darr;). With 1 mode (&Delta;p = 0), the wave extends everywhere (&Delta;x &rarr; &infin;), demonstrating <strong>&Delta;x&middot;&Delta;p &ge; &hbar;/2</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EXPANDED QUESTION BANK (60 Qs) ==================== -->
+    <section id="tab-practice" class="tab-panel hidden space-y-4">
+      <div class="d-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="qSearch" type="text" placeholder="Search 60 questions, formulas, NEET/JEE years..." class="flex-1 min-w-[200px] text-sm px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <select id="qExamFilter" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+            <option value="all">All Exams</option>
+            <option value="NEET">NEET</option>
+            <option value="JEE Main">JEE Main</option>
+            <option value="MHT-CET">MHT-CET Ready</option>
+            <option value="JEE ADVANCED">JEE ADVANCED</option>
+          </select>
+          <select id="qTopicFilter" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+            <option value="all">All Subtopics</option>
+            <option value="Photoelectric Effect">Photoelectric Effect</option>
+            <option value="Photon & Radiation Pressure">Photon &amp; Radiation Pressure</option>
+            <option value="Matter Waves">Matter Waves</option>
+            <option value="Advanced Extensions">Advanced (Compton/X-Ray)</option>
+          </select>
+          <label id="hideUsedWrap" class="hidden items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-lg d-subtle cursor-pointer text-emerald-300">
+            <input id="hideUsedToggle" type="checkbox" class="rounded" />
+            <span>Hide Already Used</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center justify-between text-xs d-muted">
+          <span id="qFilterSummary">Showing 60 deduplicated questions</span>
+          <span id="ownerHintBanner">Switch to <strong class="text-cyan-400">Owner Mode</strong> (top right) to pick questions for an exam paper.</span>
+        </div>
+      </div>
+      <div id="questionList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: TIMED MOCK EXAM ==================== -->
+    <section id="tab-exam" class="tab-panel hidden space-y-4">
+      <div id="examSetup" class="d-card p-5 space-y-4">
+        <h2 class="text-lg font-extrabold text-white">Timed Mock Exam Simulator</h2>
+        <p class="text-sm d-muted">Select an exam track to launch a timed test matching its real syllabus and marking scheme.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-start-exam="NEET" class="d-subtle p-4 text-left hover:border-cyan-400 transition">
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm text-white">NEET (UG) Pattern</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full d-accent-soft">+4 / &minus;1</span></div>
+            <p class="text-xs d-muted">15 Core MCQs + AR/Statement • 15 Mins • NMC Reduced Syllabus</p>
+          </button>
+          <button type="button" data-start-exam="JEE_MAIN" class="d-subtle p-4 text-left hover:border-cyan-400 transition">
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm text-white">JEE (Main) Pattern</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full d-accent-soft">+4 / &minus;1</span></div>
+            <p class="text-xs d-muted">13 MCQs + 2 Numericals • 20 Mins • NTA Pattern</p>
+          </button>
+          <button type="button" data-start-exam="MHTCET" class="d-subtle p-4 text-left hover:border-cyan-400 transition">
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm text-white">MHT-CET Speed Pattern</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full d-accent-soft">+1 / 0</span></div>
+            <p class="text-xs d-muted">15 Core MCQs • 12 Mins • Zero Negative Marking</p>
+          </button>
+          <button type="button" data-start-exam="JEE_ADV" class="d-subtle p-4 text-left adv-badge transition">
+            <div class="flex justify-between mb-1"><span class="font-bold text-sm">JEE ADVANCED Challenge</span><span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20">JEE ADVANCED</span></div>
+            <p class="text-xs opacity-90">10 Deep Archives, Multiple-Correct &amp; Numericals • 25 Mins</p>
+          </button>
+        </div>
+      </div>
+
+      <div id="examActive" class="hidden space-y-4">
+        <div class="d-card p-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="examModeTitle" class="font-bold text-sm text-white">NEET Pattern</span>
+            <span id="examMarkingBadge" class="text-xs px-2 py-0.5 rounded d-accent-soft">+4 / &minus;1</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="font-mono-eq text-sm font-bold px-3 py-1 rounded-lg d-subtle text-cyan-300" id="examTimer">15:00</div>
+            <button id="examSubmitBtn" type="button" class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400">Submit Test</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 d-card p-5 space-y-4" id="examQuestionBox"></div>
+          <div class="lg:col-span-4 d-card p-4 space-y-3">
+            <div class="text-xs font-bold uppercase d-muted">Question Palette</div>
+            <div id="examPalette" class="grid grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+      </div>
+      <div id="examResult" class="hidden d-card p-5 space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 5: YOUTUBE VIDEO LECTURES ==================== -->
+    <section id="tab-lectures" class="tab-panel hidden space-y-4">
+      <div class="d-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Chapter Video Lectures (YouTube)</h2>
+            <p class="text-xs d-muted">Watch your teacher's concept lectures right alongside the notes and labs. Sign in as Owner to add or update YouTube links anytime.</p>
+          </div>
+          <span id="lectureOwnerBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full d-subtle d-muted">Owner can add links</span>
+        </div>
+
+        <!-- Owner-only Add Lecture Form -->
+        <div id="addLectureBox" class="hidden d-subtle p-4 space-y-2.5 border-cyan-500/40">
+          <div class="text-xs font-bold uppercase text-cyan-400">Add a YouTube Lecture (Owner Only)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="lecTitleInput" type="text" placeholder="e.g., Lec 1: Photoelectric Effect & Graphs" class="text-xs px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            <input id="lecUrlInput" type="url" placeholder="Paste YouTube URL (https://youtu.be/...)" class="text-xs px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+            <button id="addLectureBtn" type="button" class="text-xs font-bold px-4 py-2 rounded-lg d-accent-bg">Save Lecture Link</button>
+          </div>
+        </div>
+
+        <div id="lecturesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: OWNER EXAM PAPER BUILDER ==================== -->
+    <section id="tab-builder" class="tab-panel hidden space-y-4">
+      <div id="builderLocked" class="d-card p-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl d-accent-soft mx-auto flex items-center justify-center"><i data-lucide="lock" class="w-6 h-6"></i></div>
+        <h2 class="text-lg font-extrabold text-white">Owner &amp; Approved Teacher Access Only</h2>
+        <p class="text-sm d-muted max-w-lg mx-auto">Students use notes, simulations, and mock tests on the spot. Only your Owner email (and approved teachers) can assemble printable exam papers and save used-question history.</p>
+        <button id="unlockFromBuilderBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold d-accent-bg">Sign In as Owner (Demo)</button>
+      </div>
+
+      <div id="builderUnlocked" class="hidden space-y-4">
+        <div class="d-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2"><h2 class="text-lg font-extrabold text-white">Exam Paper Builder</h2><span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Owner Active</span></div>
+            <p class="text-xs d-muted">Select questions from the 60-question bank or auto-pick unused questions. Saving tags them in Used-Question Memory.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="builderQuickPick" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg d-subtle hover:bg-slate-700">Auto-Pick 10 Unused Qs</button>
+            <button id="builderClearCart" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg d-subtle hover:bg-slate-700">Clear Selection</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 d-card p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="paperTitleInput" class="block text-xs font-bold d-muted mb-1">Paper / Batch Title</label>
+                <input id="paperTitleInput" type="text" value="Class 12 Batch A — Dual Nature Test 1" class="w-full text-sm px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+              </div>
+              <div>
+                <label for="paperMarksInput" class="block text-xs font-bold d-muted mb-1">Marks per Question</label>
+                <input id="paperMarksInput" type="number" min="1" max="10" value="4" class="w-full text-sm px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+              </div>
+            </div>
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="builderCartSummary" class="text-cyan-300">0 questions selected • 0 marks</span>
+              <button id="goPickMoreBtn" type="button" class="underline text-cyan-400">+ Pick from Question Bank</button>
+            </div>
+            <div id="builderSelectedList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800">
+              <button id="savePaperBtn" type="button" class="text-xs font-bold px-4 py-2 rounded-lg d-accent-bg flex items-center gap-1.5"><i data-lucide="bookmark-check" class="w-4 h-4"></i> Save to Memory &amp; Preview</button>
+              <button id="printPaperBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-lg d-subtle flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF</button>
+              <button id="copyLatexBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-lg d-subtle flex items-center gap-1.5"><i data-lucide="code" class="w-4 h-4"></i> Copy LaTeX</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="d-card p-4 space-y-2.5">
+              <div class="flex justify-between items-center">
+                <h3 class="text-sm font-bold text-white">Used-Question Memory</h3>
+                <button id="resetMemoryBtn" type="button" class="text-[11px] font-bold text-rose-400 hover:underline">Clear All</button>
+              </div>
+              <div id="savedPapersList" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+            <div class="d-card p-4 space-y-2.5">
+              <h3 class="text-sm font-bold text-white">Approved Teacher Emails</h3>
+              <div class="flex gap-1.5">
+                <input id="approvedEmailInput" type="email" placeholder="colleague@school.edu" class="flex-1 text-xs px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+                <button id="addEmailBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg d-accent-bg">Add</button>
+              </div>
+              <div id="approvedEmailsList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="printablePaperArea" class="hidden d-card p-6 space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Owner Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 no-print">
+    <div class="d-card max-w-md w-full p-5 space-y-4 border-cyan-500/40">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-extrabold text-white">Owner / Student Access Mode</h3>
+        <button id="closeLoginModal" type="button" class="p-1 rounded-lg d-subtle"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs d-muted leading-relaxed">In the deployed GitHub Pages + Firebase site, Google Sign-In verifies your Owner email automatically. Here you can preview both modes directly.</p>
+      <div>
+        <label for="ownerEmailInput" class="block text-xs font-bold d-muted mb-1">Owner Email</label>
+        <input id="ownerEmailInput" type="email" value="shivam.owner@formula2freedom.in" class="w-full text-sm px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="switchToStudentBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-lg d-subtle">Student View</button>
+        <button id="switchToOwnerBtn" type="button" class="text-xs font-bold px-4 py-2 rounded-lg d-accent-bg">Sign In as Owner</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg d-accent-bg no-print"></div>
+
+  <script>
+    const QUESTIONS = [{"id": "DN-01", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2016", "text": "When a metallic surface is illuminated with radiation of wavelength λ, the stopping potential is V. If the same surface is illuminated with radiation of wavelength 2λ, the stopping potential is V/4. The threshold wavelength for the metallic surface is:", "options": ["4λ", "5λ", "5λ/2", "3λ"], "answer": 3, "explanation": "eV = hc/λ − hc/λ₀ and eV/4 = hc/(2λ) − hc/λ₀. Equating eV gives hc/λ − hc/λ₀ = 2hc/λ − 4hc/λ₀ ⇒ 3/λ₀ = 1/λ ⇒ λ₀ = 3λ."}, {"id": "DN-02", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • AIPMT 2015", "text": "A photoelectric surface is illuminated successively by monochromatic light of wavelength λ and λ/2. If the maximum kinetic energy of the emitted photoelectrons in the second case is 3 times that in the first case, the work function of the surface is:", "options": ["hc / (3λ)", "hc / (2λ)", "hc / λ", "2hc / λ"], "answer": 1, "explanation": "K₂ = 3K₁ ⇒ 2hc/λ − φ = 3(hc/λ − φ) ⇒ 2φ = hc/λ ⇒ φ = hc/(2λ)."}, {"id": "DN-03", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • AIPMT 2015", "text": "A metallic surface is illuminated with monochromatic light of wavelength λ; the stopping potential is 3V₀. When illuminated with light of wavelength 2λ, the stopping potential is V₀. The threshold wavelength is:", "options": ["λ/6", "6λ", "4λ", "λ/4"], "answer": 2, "explanation": "3 = (1/λ − 1/λ₀)/(1/2λ − 1/λ₀) ⇒ 3/(2λ) − 3/λ₀ = 1/λ − 1/λ₀ ⇒ 1/(2λ) = 2/λ₀ ⇒ λ₀ = 4λ."}, {"id": "DN-04", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji • COMEDK 2015", "text": "The stopping voltage in a certain photoelectric effect experiment is 1.5 V. What is the maximum kinetic energy of photoelectrons emitted?", "options": ["24 × 10⁻¹⁹ J", "−24 × 10⁻¹⁹ J", "2.4 × 10⁻¹⁹ J", "2.04 × 10⁻¹⁹ J"], "answer": 2, "explanation": "K_max = eV₀ = 1.6 × 10⁻¹⁹ × 1.5 = 2.4 × 10⁻¹⁹ J."}, {"id": "DN-05", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2017", "text": "The photoelectric threshold wavelength of silver is 3250 × 10⁻¹⁰ m. The velocity of the electron ejected from a silver surface by ultraviolet light of wavelength 2536 × 10⁻¹⁰ m is (h = 4.14 × 10⁻¹⁵ eV·s, c = 3 × 10⁸ m/s):", "options": ["≈ 0.6 × 10⁶ m/s", "≈ 61 × 10³ m/s", "≈ 0.3 × 10⁶ m/s", "≈ 0.9 × 10⁶ m/s"], "answer": 0, "explanation": "K_max = 12420(1/2536 − 1/3250) ≈ 1.07 eV = 1.72×10⁻¹⁹ J ⇒ v = √(2K/m) ≈ 0.61 × 10⁶ m/s."}, {"id": "DN-06", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage • JEE Adv 2016", "text": "In an experiment to determine Planck's constant, stopping potentials V₀ for wavelengths λ = 0.3 μm, 0.4 μm, 0.5 μm are 2.0 V, 1.0 V, and 0.4 V respectively. Given c = 3×10⁸ m/s and e = 1.6×10⁻¹⁹ C, Planck's constant found from this experiment is:", "options": ["6.0 × 10⁻³⁴ J·s", "6.4 × 10⁻³⁴ J·s", "6.6 × 10⁻³⁴ J·s", "6.8 × 10⁻³⁴ J·s"], "answer": 1, "explanation": "e(V₁ − V₂) = hc(1/λ₁ − 1/λ₂) ⇒ 1.6×10⁻¹⁹(2.0 − 1.0) = h(3×10⁸)(1/0.3 − 1/0.4)×10⁶ ⇒ h = 1.6×10⁻¹⁹ / (2.5×10¹⁴) = 6.4 × 10⁻³⁴ J·s."}, {"id": "DN-07", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q7", "text": "Radiation of wavelength λ is incident on a photocell. The fastest emitted electron has speed v. If the wavelength is changed to 3λ/4, the speed of the fastest emitted electron will be:", "options": ["> v(4/3)^(1/2)", "< v(4/3)^(1/2)", "= v(4/3)^(1/2)", "= v(3/4)^(1/2)"], "answer": 0, "explanation": "½mv'² = (4/3)(hc/λ) − φ = (4/3)(½mv² + φ) − φ = (4/3)(½mv²) + φ/3 > (4/3)(½mv²), so v' > v√(4/3)."}, {"id": "DN-08", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q9", "text": "The stopping potential doubles when the frequency of incident light changes from ν to 3ν/2. Then the work function of the metal must be:", "options": ["hν / 2", "hν", "2hν", "3hν / 4"], "answer": 0, "explanation": "eV₀ = hν − φ and 2eV₀ = (3/2)hν − φ ⇒ 2(hν − φ) = 1.5hν − φ ⇒ φ = 0.5hν = hν/2."}, {"id": "DN-09", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage • JEE Adv 2014", "text": "A metal surface is illuminated by light of wavelengths 248 nm and 310 nm. Maximum speeds of photoelectrons are u₁ and u₂ with u₁ : u₂ = 2 : 1. Taking hc = 1240 eV·nm, the work function of the metal is nearly:", "options": ["3.7 eV", "3.2 eV", "2.8 eV", "2.5 eV"], "answer": 0, "explanation": "E₁ = 5 eV, E₂ = 4 eV. K₁/K₂ = 4 ⇒ (5 − φ)/(4 − φ) = 4 ⇒ 3φ = 11 ⇒ φ ≈ 3.67 eV."}, {"id": "DN-10", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage", "text": "The kinetic energy of an electron is E when the incident wavelength is λ. To increase the KE of the electron to 2E, the incident wavelength must be:", "options": ["2λ", "λ/2", "(hcλ) / (Eλ + hc)", "(hc) / (Eλ + hc)"], "answer": 2, "explanation": "2E − E = hc/λ' − hc/λ ⇒ hc/λ' = E + hc/λ ⇒ λ' = hcλ/(Eλ + hc)."}, {"id": "DN-11", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q20", "text": "In a photoelectric cell, the wavelength of incident light is changed from 4000 Å to 3600 Å. The change in stopping potential will be:", "options": ["0.14 V", "0.24 V", "0.35 V", "0.44 V"], "answer": 2, "explanation": "ΔV₀ = 12400(1/3600 − 1/4000) = 3.444 − 3.100 ≈ 0.344 V ≈ 0.35 V."}, {"id": "DN-12", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2018 & Med Easy Q12", "text": "When light of frequency 2ν₀ (threshold frequency ν₀) falls on a metal plate, the maximum velocity of electrons is v₁. When frequency is increased to 5ν₀, maximum velocity is v₂. The ratio v₁ : v₂ is:", "options": ["1 : 2", "1 : 4", "4 : 1", "2 : 1"], "answer": 0, "explanation": "v₁/v₂ = √[(2ν₀ − ν₀)/(5ν₀ − ν₀)] = √(1/4) = 1 : 2."}, {"id": "DN-13", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2020", "text": "Light of frequency 1.5 times the threshold frequency is incident on a photosensitive material. What will be the photoelectric current if the frequency is halved and intensity is doubled?", "options": ["Zero", "Doubled", "Four times", "One-fourth"], "answer": 0, "explanation": "New frequency is 0.75ν₀ < ν₀, so photoelectric emission stops completely."}, {"id": "DN-14", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2023", "text": "The work functions of Caesium (Cs), Potassium (K) and Sodium (Na) are 2.14 eV, 2.30 eV and 2.75 eV respectively. If incident radiation has energy 2.20 eV, which surface may emit photoelectrons?", "options": ["Na only", "Cs only", "Both Na and K", "K only"], "answer": 1, "explanation": "Only Cs (2.14 eV < 2.20 eV) satisfies E ≥ φ."}, {"id": "DN-15", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2022 (Bonus Flagged)", "text": "[NEET 2022 Bonus Flag] When two monochromatic lights of frequency ν and ν/2 fall on a metal, stopping potentials were printed as V_s/2 and V_s. Algebraically solving gives threshold frequency:", "options": ["3ν", "2ν/3", "3ν/2 (unphysical > ν, bonus awarded)", "2ν"], "answer": 2, "explanation": "e(V_s/2) = h(ν − ν₀) and eV_s = h(ν/2 − ν₀) gives ν₀ = 3ν/2 > ν, which is unphysical; NTA awarded bonus marks due to swapped V_s values."}, {"id": "DN-16", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Med Easy 2.0 Q14 (Error Fixed)", "text": "Two identical photocathodes receive light of frequencies f₁ and f₂. If the maximum velocities of emitted photoelectrons are v₁ and v₂ respectively, then:", "options": ["v₁² − v₂² = (2h/m)(f₁ − f₂)", "v₁² + v₂² = (2h/m)(f₁ + f₂)", "v₁ + v₂ = √[(2h/m)(f₁ + f₂)]", "v₁ − v₂ = √[(2h/m)(f₁ − f₂)]"], "answer": 0, "explanation": "Subtracting ½mv₂² = hf₂ − φ from ½mv₁² = hf₁ − φ gives v₁² − v₂² = (2h/m)(f₁ − f₂). (Fixed from Med Easy printed key d.)"}, {"id": "DN-17", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Med Easy 2.0 Q15 (Error Fixed)", "text": "When radiation of wavelength λ is incident on a metallic surface, stopping potential is 4.8 V. For wavelength 2λ, stopping potential becomes 1.6 V. The threshold wavelength of the metal is:", "options": ["6λ", "8λ", "2λ", "4λ"], "answer": 3, "explanation": "4.8/1.6 = 3 ⇒ 3/(2λ) − 1/λ = 2/λ₀ ⇒ 1/(2λ) = 2/λ₀ ⇒ λ₀ = 4λ. (Fixed from Med Easy printed key c.)"}, {"id": "DN-18", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage", "text": "When ultraviolet light of wavelength 100 nm is incident upon a silver plate, a potential of 7.7 V is required to stop photoelectrons. How much potential is needed when light of wavelength 200 nm is incident? (hc = 12400 eV·Å)", "options": ["1.5 V", "3.85 V", "2.35 V", "15.4 V"], "answer": 0, "explanation": "E₁ = 12.4 eV ⇒ φ = 12.4 − 7.7 = 4.7 eV. For 200 nm, E₂ = 6.2 eV ⇒ V₀ = 6.2 − 4.7 = 1.5 V."}, {"id": "DN-19", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji • NCERT Based Q7", "text": "In photoelectric emission, maximum kinetic energy of photoelectrons is plotted against frequency ν. The straight line makes an angle θ with the ν-axis. Then tan θ equals:", "options": ["h/e", "e/h", "h", "eh/φ"], "answer": 2, "explanation": "K_max = hν − φ ⇒ slope tan θ = h (whereas V₀ vs ν has slope h/e)."}, {"id": "DN-20", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage", "text": "A photocell is illuminated by a small bright point source placed 1 m away. When shifted to 2 m away, the electrons emitted by the photocathode:", "options": ["Each carry one-quarter of their previous energy", "Are one-quarter as numerous", "Are half as numerous", "Each carry half their previous energy"], "answer": 1, "explanation": "Intensity I ∝ 1/d², so doubling distance drops photon rate (and photocurrent) to 1/4 while photon energy stays unchanged."}, {"id": "DN-21", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Cengage Single Correct Q25", "text": "When a metallic surface is illuminated by light of frequency 8×10¹⁴ Hz, K_max = 0.5 eV. For frequency 12×10¹⁴ Hz, K_max = 2.0 eV. The work function is:", "options": ["0.5 eV", "2.85 eV", "2.5 eV", "3.5 eV"], "answer": 2, "explanation": "ΔK = 1.5 eV for Δν = 4×10¹⁴ Hz ⇒ h(8×10¹⁴) = 3.0 eV ⇒ φ = 3.0 − 0.5 = 2.5 eV."}, {"id": "DN-22", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Cumulative Q7", "text": "When the energy of incident radiation is increased by 20%, the maximum kinetic energy of photoelectrons emitted from a metal increases from 0.5 eV to 0.8 eV. The work function of the metal is:", "options": ["0.65 eV", "1.0 eV", "1.3 eV", "1.5 eV"], "answer": 1, "explanation": "0.2E = 0.8 − 0.5 = 0.3 eV ⇒ E = 1.5 eV ⇒ φ = E − K = 1.5 − 0.5 = 1.0 eV."}, {"id": "DN-23", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q29", "text": "Find the maximum potential an isolated copper ball (φ = 4.47 eV) can acquire when irradiated with wavelength λ = 140 nm:", "options": ["4.47 V", "8.86 V", "13.33 V", "4.39 V"], "answer": 3, "explanation": "E = 1240/140 = 8.86 eV ⇒ V_max = (8.86 − 4.47) V = 4.39 V."}, {"id": "DN-24", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q36", "text": "Anode voltage is at +3 V. Incident radiation has frequency 1.4×10¹⁵ Hz and work function of photocathode is 2.8 eV. Find the minimum and maximum KE of photoelectrons reaching the anode (in eV):", "options": ["3, 6", "0, 3", "0, 6", "2.8, 5.8"], "answer": 0, "explanation": "E = 4.14×10⁻¹⁵ × 1.4×10¹⁵ ≈ 5.8 eV ⇒ at cathode KE ∈ [0, 3.0 eV]. Accelerating across +3 V adds 3 eV to each electron ⇒ at anode KE ∈ [3 eV, 6 eV]."}, {"id": "DN-25", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q37", "text": "When photons of energy hν fall on an aluminium plate (work function E₀), photoelectrons of maximum kinetic energy K are ejected. If frequency is doubled, the maximum kinetic energy becomes:", "options": ["K + E₀", "2K", "K", "K + hν"], "answer": 3, "explanation": "K = hν − E₀. At 2ν: K' = 2hν − E₀ = (hν − E₀) + hν = K + hν."}, {"id": "DN-26", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.3 Q57", "text": "A photocell employs the photoelectric effect to convert:", "options": ["Change in frequency of light into change in electric voltage", "Change in intensity of illumination into change in photoelectric current", "Change in intensity into change in work function", "Change in frequency into change in electric current"], "answer": 1, "explanation": "A photocell acts as an electric eye converting variations in light intensity into proportional variations in photocurrent."}, {"id": "DN-27", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Cengage Single Correct Q16", "text": "If a photocell is illuminated with radiation of 1240 Å, stopping potential is found to be 8 V. The work function of the emitter and threshold wavelength are:", "options": ["1 eV, 5200 Å", "2 eV, 6200 Å", "3 eV, 7200 Å", "4 eV, 4200 Å"], "answer": 1, "explanation": "E = 12400/1240 = 10 eV ⇒ φ = 10 − 8 = 2 eV ⇒ λ₀ = 12400/2 = 6200 Å."}, {"id": "DN-28", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • AIPMT 2015", "text": "A radiation of energy E falls normally on a perfectly reflecting surface. The momentum transferred to the surface is (c = velocity of light):", "options": ["E / c²", "E / c", "2E / c", "2E / c²"], "answer": 2, "explanation": "Reflection reverses photon momentum from +E/c to −E/c, transferring Δp = 2E/c to the surface."}, {"id": "DN-29", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2021", "text": "The number of photons per second emitted by a monochromatic light source of wavelength 600 nm delivering power 3.3 × 10⁻³ W is (h = 6.6 × 10⁻³⁴ J·s):", "options": ["10¹⁸", "10¹⁷", "10¹⁶", "10¹⁵"], "answer": 2, "explanation": "n/t = Pλ/(hc) = (3.3×10⁻³ × 600×10⁻⁹) / (6.6×10⁻³⁴ × 3×10⁸) = 10¹⁶ s⁻¹."}, {"id": "DN-30", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2022", "text": "The energy that will be ideally radiated by a 100 kW transmitter in 1 hour is:", "options": ["36 × 10⁴ J", "36 × 10⁵ J", "1 × 10⁵ J", "36 × 10⁷ J"], "answer": 3, "explanation": "E = P × t = (100 × 10³ W) × (3600 s) = 3.6 × 10⁸ J = 36 × 10⁷ J."}, {"id": "DN-31", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2024", "text": "Which statements about a photon are correct? (A) E = hν, (B) v = c in vacuum, (C) p = hν/c, (D) In photon–electron collision total energy and momentum are conserved, (E) Photon has positive charge.", "options": ["A and B only", "A, B, C and D only", "A, C and D only", "A, B, D and E only"], "answer": 1, "explanation": "Photons are electrically neutral (E is false); A, B, C, and D are all true."}, {"id": "DN-32", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage", "text": "A 200 W sodium street lamp emits yellow light of wavelength 0.6 μm. Assuming it is 25% efficient in converting electrical energy to light, the number of photons emitted per second is:", "options": ["1.5 × 10²⁰", "6 × 10¹⁸", "6.2 × 10²⁰", "3 × 10¹⁹"], "answer": 0, "explanation": "Optical power P = 25% of 200 W = 50 W. n/t = Pλ/(hc) = (50 × 0.6×10⁻⁶)/(2×10⁻²⁵) = 1.5 × 10²⁰ s⁻¹."}, {"id": "DN-33", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Med Easy 2.0 Q8", "text": "A 2 mW laser operates at a wavelength of 500 nm. The number of photons emitted per second is (hc ≈ 2 × 10⁻²⁵ J·m):", "options": ["2 × 10⁶", "1.5 × 10¹⁶", "5 × 10¹⁵", "1 × 10¹⁶"], "answer": 2, "explanation": "n/t = (2×10⁻³ × 500×10⁻⁹) / (2×10⁻²⁵) = 5 × 10¹⁵ s⁻¹."}, {"id": "DN-34", "topic": "Photon & Radiation Pressure", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.7 Q15", "text": "How many photons of wavelength λ = 5×10⁻⁷ m must fall per second on a blackened plate in order to produce a force of 6.62 × 10⁻⁵ N?", "options": ["3 × 10¹⁹", "5 × 10²²", "2 × 10²²", "1.67 × 10¹⁸"], "answer": 1, "explanation": "For a blackened (absorbing) plate, F = (n/t)(h/λ) ⇒ n/t = Fλ/h = (6.62×10⁻⁵ × 5×10⁻⁷)/(6.62×10⁻³⁴) = 5 × 10²² s⁻¹."}, {"id": "DN-35", "topic": "Photon & Radiation Pressure", "type": "Numerical", "exams": ["JEE Main"], "adv": false, "source": "Cengage Numerical Q2 & Shree Balaji", "text": "A plate of mass 10 g is held in equilibrium in air by a vertical perfectly absorbing light beam from below (g = 10 m/s²). Calculate the power of the beam in MW.", "options": [], "numericAnswer": 30, "tolerance": 0.5, "explanation": "P/c = mg ⇒ P = 0.01 × 10 × 3×10⁸ = 3×10⁷ W = 30 MW."}, {"id": "DN-36", "topic": "Photon & Radiation Pressure", "type": "Numerical", "exams": ["JEE Main"], "adv": false, "source": "Cengage Numerical Q14", "text": "A monochromatic source of light operating at 200 W emits 4 × 10²⁰ photons per second. Find the wavelength of the light in units of 10⁻⁷ m (hc = 2 × 10⁻²⁵ J·m).", "options": [], "numericAnswer": 4, "tolerance": 0.1, "explanation": "n/t = Pλ/(hc) ⇒ λ = (4×10²⁰ × 2×10⁻²⁵) / 200 = 4 × 10⁻⁷ m ⇒ 4."}, {"id": "DN-37", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.8 Q1", "text": "If the kinetic energy of a particle is increased by 16 times, the percentage change in its de Broglie wavelength is:", "options": ["25%", "75%", "60%", "50%"], "answer": 1, "explanation": "λ ∝ 1/√K ⇒ λ' = λ/√16 = λ/4. Percentage decrease = [(λ − λ/4)/λ] × 100% = 75%."}, {"id": "DN-38", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2016 & Med Easy Q20", "text": "An electron of mass m and a photon have the same energy E. The ratio of de Broglie wavelengths associated with them (λ_e / λ_p) is:", "options": ["(1/c) √(E / 2m)", "√(E / 2m)", "c √(2mE)", "(1/c) √(2m / E)"], "answer": 0, "explanation": "λ_e/λ_p = [h/√(2mE)] / [hc/E] = (1/c)√(E/(2m))."}, {"id": "DN-39", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2017", "text": "The de Broglie wavelength of a neutron in thermal equilibrium with heavy water at temperature T (kelvin) and mass m is:", "options": ["h / √(3mkT)", "2h / √(3mkT)", "2h / √(mkT)", "h / √(mkT)"], "answer": 0, "explanation": "Thermal kinetic energy K = (3/2)kT ⇒ λ = h/√(2mK) = h/√(3mkT)."}, {"id": "DN-40", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2018 & Exemplar Q8", "text": "An electron (mass m) with initial velocity v = v₀ î enters an electric field E = −E₀ î (E₀ > 0) at t = 0. If λ₀ is its initial de Broglie wavelength, its wavelength at time t is:", "options": ["λ₀ / [1 + (eE₀/mv₀)t]", "λ₀ [1 + (eE₀/mv₀)t]", "λ₀ t", "λ₀"], "answer": 0, "explanation": "Acceleration a = +eE₀/m along +x ⇒ v(t) = v₀[1 + (eE₀/mv₀)t] ⇒ λ(t) = λ₀ / [1 + (eE₀/mv₀)t]."}, {"id": "DN-41", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2019", "text": "An electron is accelerated through a potential difference of 10,000 V. Its de Broglie wavelength is nearly:", "options": ["12.2 × 10⁻¹³ m", "12.2 × 10⁻¹² m", "12.2 × 10⁻¹⁴ m", "12.2 nm"], "answer": 1, "explanation": "λ = 12.27/√(10⁴) Å = 0.1227 Å = 12.27 × 10⁻¹² m."}, {"id": "DN-42", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2020", "text": "An electron is accelerated from rest through a potential difference V. If its de Broglie wavelength is 1.227 × 10⁻² nm, then V is:", "options": ["10⁴ V", "10 V", "10² V", "10³ V"], "answer": 0, "explanation": "λ = 0.1227 Å = 12.27/√V ⇒ √V = 100 ⇒ V = 10⁴ V."}, {"id": "DN-43", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2021", "text": "An electromagnetic wave of wavelength λ falls on a photosensitive surface of negligible work function. If m is the mass of the emitted photoelectron of de Broglie wavelength λ_d, then:", "options": ["λ = (2m/hc)λ_d²", "λ_d = (2mc/h)λ²", "λ = (2mc/h)λ_d²", "λ = (2h/mc)λ_d²"], "answer": 2, "explanation": "hc/λ = h²/(2mλ_d²) ⇒ λ = (2mc/h)λ_d²."}, {"id": "DN-44", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "MHT-CET"], "adv": false, "source": "Shree Balaji • NEET 2024", "text": "The graph showing the variation of (1/λ²) vs kinetic energy E for a free particle is a:", "options": ["Upward parabola", "Rectangular hyperbola", "Straight line passing through the origin", "Horizontal line"], "answer": 2, "explanation": "1/λ² = (2m/h²)E ⇒ linear relation passing through the origin."}, {"id": "DN-45", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji & Cengage", "text": "A particle of mass M at rest decays into two particles of masses m₁ and m₂ having non-zero velocities. The ratio of their de Broglie wavelengths λ₁ / λ₂ is:", "options": ["m₁ / m₂", "m₂ / m₁", "1.0", "√(m₂ / m₁)"], "answer": 2, "explanation": "By conservation of momentum, |p₁| = |p₂| ⇒ λ₁/λ₂ = (h/p₁)/(h/p₂) = 1.0."}, {"id": "DN-46", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.8 Q24", "text": "The de Broglie wavelength of a neutron at 927°C is λ. What will be its wavelength at 27°C?", "options": ["λ/2", "λ", "2λ", "4λ"], "answer": 2, "explanation": "T₁ = 1200 K, T₂ = 300 K. Since λ ∝ 1/√T, λ₂/λ₁ = √(1200/300) = 2 ⇒ λ₂ = 2λ."}, {"id": "DN-47", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji Sec 11.8 Q39 & Med Easy Q18", "text": "An electron moving with speed v and a photon moving with speed c have the same de Broglie wavelength. The ratio of kinetic energy of the electron to the energy of the photon (E_e / E_ph) is:", "options": ["v / c", "v / 2c", "v / 3c", "2c / v"], "answer": 1, "explanation": "Same λ ⇒ same momentum p = mv. E_e = ½pv and E_ph = pc ⇒ E_e/E_ph = v/(2c)."}, {"id": "DN-48", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Med Easy 2.0 Q22 (Error Fixed)", "text": "Two particles move at right angles to each other with de Broglie wavelengths λ₁ and λ₂ and undergo a perfectly inelastic collision. The de Broglie wavelength λ of the combined particle satisfies:", "options": ["λ = (λ₁ + λ₂)/2", "1/λ = 1/λ₁ + 1/λ₂", "λ = √(λ₁λ₂)", "1/λ² = 1/λ₁² + 1/λ₂²"], "answer": 3, "explanation": "p² = p₁² + p₂² ⇒ (h/λ)² = (h/λ₁)² + (h/λ₂)² ⇒ 1/λ² = 1/λ₁² + 1/λ₂². (Fixed stray '2' in Med Easy option d.)"}, {"id": "DN-49", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NCERT Exemplar Q2", "text": "An electron moves with initial velocity v = v₀ î in a magnetic field B = B₀ ĵ. Its de Broglie wavelength will:", "options": ["Remain constant", "Increase with time", "Decrease with time", "Oscillate periodically"], "answer": 0, "explanation": "Magnetic force does zero work, so speed and |p| stay constant ⇒ λ remains constant."}, {"id": "DN-50", "topic": "Matter Waves", "type": "Single Correct", "exams": ["NEET", "JEE Main", "MHT-CET"], "adv": false, "source": "Shree Balaji • NCERT Exemplar Q9", "text": "An electron (mass m) with initial velocity v = v₀ î enters a transverse electric field E = E₀ ĵ. If λ₀ = h/(mv₀), its de Broglie wavelength at time t is:", "options": ["λ₀", "λ₀ √[1 + e²E₀²t²/(m²v₀²)]", "λ₀ / √[1 + e²E₀²t²/(m²v₀²)]", "λ₀ / [1 + e²E₀²t²/(m²v₀²)]"], "answer": 2, "explanation": "v_x = v₀, v_y = −(eE₀/m)t ⇒ v = v₀√[1 + e²E₀²t²/(m²v₀²)] ⇒ λ = λ₀ / √[1 + e²E₀²t²/(m²v₀²)]."}, {"id": "DN-51", "topic": "Photoelectric Effect", "type": "Assertion-Reason", "exams": ["NEET"], "adv": false, "source": "Shree Balaji • AR Q4", "text": "Assertion: Photoelectric emission occurs instantaneously when light of sufficient frequency strikes a metal. Reason: Incident photon energy is transferred to electrons in discrete packets.", "options": ["Both A and R are true and R correctly explains A", "Both A and R are true but R does not explain A", "A is true, R is false", "A is false, R is true"], "answer": 0, "explanation": "Discrete one-to-one photon absorption eliminates the energy-accumulation delay predicted by wave theory."}, {"id": "DN-52", "topic": "Photoelectric Effect", "type": "Statement I & II", "exams": ["NEET"], "adv": false, "source": "Med Easy 2.0 Q10", "text": "Statement I: Stopping potential does not depend on the power of the light source. Statement II: For a given metal, K_max depends on the wavelength of incident light.", "options": ["Statement I is incorrect, II is correct", "Both statements are incorrect", "Statement I is correct, II is incorrect", "Both Statement I and II are correct"], "answer": 3, "explanation": "Source power controls photon count (intensity), not photon energy; K_max = hc/λ − φ depends directly on λ."}, {"id": "DN-53", "topic": "Matter Waves", "type": "Statement I & II", "exams": ["NEET"], "adv": false, "source": "Shree Balaji • Statement Q9", "text": "Statement I: An electron and a proton moving with the same velocity have the same de Broglie wavelength. Statement II: de Broglie wavelength is inversely proportional to momentum.", "options": ["Both I and II are correct", "Both I and II are incorrect", "I is correct, II is incorrect", "I is incorrect, II is correct"], "answer": 3, "explanation": "At equal v, m_p ≈ 1836 m_e ⇒ λ_e ≫ λ_p (I is false, II is true)."}, {"id": "DN-54", "topic": "Photoelectric Effect", "type": "Single Correct", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage • JEE Advanced 2017", "text": "A photoelectric material (work function φ₀) is illuminated with wavelength λ (< hc/φ₀). The fastest photoelectron has de Broglie wavelength λ_d. For a small change Δλ, the ratio Δλ_d / Δλ is proportional to:", "options": ["λ_d³ / λ²", "λ_d³ / λ", "λ_d² / λ²", "λ_d / λ"], "answer": 0, "explanation": "h²/(2mλ_d²) = hc/λ − φ₀. Differentiating: (−h²/mλ_d³)dλ_d = (−hc/λ²)dλ ⇒ dλ_d/dλ ∝ λ_d³/λ²."}, {"id": "DN-55", "topic": "Photoelectric Effect", "type": "Multiple Correct", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage Multiple Correct Q5", "text": "Photons of wavelength 248 nm fall on a metal (φ = 2.2 eV). Each photoelectron may exit directly or collide with the lattice (losing 20% of its existing energy per collision). Which can be the KE of an ejected electron? (hc = 1240 eV·nm)", "options": ["2.8 eV", "2.24 eV", "1.8 eV", "1.0 eV"], "answer": [0, 2, 3], "explanation": "E = 5.0 eV. 0 collisions: 5.0 − 2.2 = 2.8 eV (a). 1 collision: 4.0 − 2.2 = 1.8 eV (c). 2 collisions: 3.2 − 2.2 = 1.0 eV (d)."}, {"id": "DN-56", "topic": "Photoelectric Effect", "type": "Numerical", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage • IIT-JEE 2011", "text": "A silver sphere of radius 1 cm and work function 4.7 eV is suspended in free space under continuous 200 nm illumination. Maximum photoelectrons emitted is A × 10^Z (1 < A < 10). Find integer Z.", "options": [], "numericAnswer": 7, "tolerance": 0, "explanation": "V_max = 6.2 − 4.7 = 1.5 V. k(Ne)/R = 1.5 ⇒ N = (1.5 × 0.01)/(9×10⁹ × 1.6×10⁻¹⁹) ≈ 1.04 × 10⁷ ⇒ Z = 7."}, {"id": "DN-57", "topic": "Photon & Radiation Pressure", "type": "Numerical", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage • JEE Advanced 2018", "text": "A 200 W beam falls on a perfectly absorbing cathode (φ = 6.25 eV) just above threshold (100% efficiency, K_emission ≈ 0). A 500 V potential accelerates electrons to the anode where all are absorbed. Force on the anode is n × 10⁻⁴ N. Find n (m_e = 9×10⁻³¹ kg).", "options": [], "numericAnswer": 24, "tolerance": 0.5, "explanation": "n_e/t = 200/(6.25×1.6×10⁻¹⁹) = 2×10²⁰ s⁻¹. p = √(2meV) = 1.2×10⁻²³ kg·m/s. F = (n_e/t)p = 24 × 10⁻⁴ N."}, {"id": "DN-58", "topic": "Photon & Radiation Pressure", "type": "Numerical", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage Numerical Q15 • Oblique Pressure", "text": "A parallel beam of wavelength 6.63 nm is incident on a totally reflecting plane mirror at angle of incidence 60°. If 1.0 × 10¹⁹ photons strike the mirror per second, calculate the force exerted on the mirror in units of 10⁻⁸ N.", "options": [], "numericAnswer": 1, "tolerance": 0.05, "explanation": "F = (n/t)(2h/λ)cos(60°) = (10¹⁹)(2 × 6.63×10⁻³⁴ / 6.63×10⁻⁹)(0.5) = 1.0 × 10⁻⁸ N ⇒ 1."}, {"id": "DN-59", "topic": "Advanced Extensions", "type": "Numerical", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage Numerical Q13 • X-Rays / Moseley", "text": "An element of atomic number Z = 9 emits a K_α X-ray of wavelength λ. Using Moseley's Law (b = 1), find the atomic number of the element emitting K_α X-ray of wavelength 4λ.", "options": [], "numericAnswer": 5, "tolerance": 0, "explanation": "1/λ ∝ (Z − 1)² ⇒ 4 = [8/(Z₂ − 1)]² ⇒ Z₂ − 1 = 4 ⇒ Z₂ = 5."}, {"id": "DN-60", "topic": "Advanced Extensions", "type": "Numerical", "exams": ["JEE ADVANCED"], "adv": true, "source": "Cengage Numerical Q10 • Compton Effect", "text": "A photon of wavelength 1.4 Å collides with a free electron and scatters at wavelength 2.0 Å. Calculate the kinetic energy of the recoiling electron in units of 10⁻¹⁶ J (h = 6.63 × 10⁻³⁴ J·s).", "options": [], "numericAnswer": 4.26, "tolerance": 0.1, "explanation": "K_e = hc(1/λ₁ − 1/λ₂) = 6.63×10⁻³⁴ × 3×10⁸ × (1/1.4 − 1/2.0)×10¹⁰ ≈ 4.26 × 10⁻¹⁶ J."}];
+
+    const STORAGE_KEY = "f2f_darkfocus_dn_v2";
+    const defaultLectures = [
+      { id: "L1", title: "Lecture 1: Photoelectric Effect, Lenard's Graphs & Einstein's Equation", url: "", duration: "Coming Soon", tag: "Core" },
+      { id: "L2", title: "Lecture 2: Photons, Flux & Radiation Pressure (Normal + Oblique)", url: "", duration: "Coming Soon", tag: "Core + JEE ADV" },
+      { id: "L3", title: "Lecture 3: de Broglie Matter Waves, Bohr Orbits & PYQ Marathon", url: "", duration: "Coming Soon", tag: "Core" }
+    ];
+
+    const defaultState = {
+      tab: "notes",
+      activeLab: 1,
+      dbMode: "particle",
+      includeJeeAdv: true,
+      isOwner: false,
+      ownerEmail: "shivam.owner@formula2freedom.in",
+      approvedEmails: ["shivam.owner@formula2freedom.in"],
+      cartIds: [],
+      savedPapers: [],
+      lectures: defaultLectures,
+      revealedAnswers: {},
+      userSelections: {}
+    };
+
+    let state = { ...defaultState };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...defaultState, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          includeJeeAdv: state.includeJeeAdv,
+          isOwner: state.isOwner,
+          ownerEmail: state.ownerEmail,
+          approvedEmails: state.approvedEmails,
+          cartIds: state.cartIds,
+          savedPapers: state.savedPapers,
+          lectures: state.lectures
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function getUsedQuestionMap() {
+      const map = {};
+      state.savedPapers.forEach(p => p.questionIds.forEach(qid => {
+        if (!map[qid]) map[qid] = [];
+        map[qid].push(p.title);
+      }));
+      return map;
+    }
+
+    function updateStats() {
+      const visibleCount = QUESTIONS.filter(q => state.includeJeeAdv || !q.adv).length;
+      document.getElementById("navQCount").textContent = visibleCount;
+      document.getElementById("statUnique").textContent = visibleCount;
+      document.getElementById("statUsed").textContent = Object.keys(getUsedQuestionMap()).length;
+      document.getElementById("navCartCount").textContent = state.cartIds.length;
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tab);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
+
+      if (tab === "sim") {
+        resizeAllSimCanvases();
+        startActiveSimLoop();
+      } else {
+        stopAllSimLoops();
+      }
+      if (tab === "practice") renderQuestions();
+      if (tab === "lectures") renderLectures();
+      if (tab === "builder") renderBuilder();
+    }
+
+    function applyJeeAdvToggle() {
+      document.querySelectorAll(".adv-only").forEach(el => el.classList.toggle("hidden", !state.includeJeeAdv));
+      updateStats();
+      renderQuestions();
+    }
+
+    function updateRoleUI() {
+      const lbl = document.getElementById("roleBtnLabel");
+      const btn = document.getElementById("roleBtn");
+      const hideWrap = document.getElementById("hideUsedWrap");
+      const hint = document.getElementById("ownerHintBanner");
+
+      if (state.isOwner) {
+        lbl.textContent = "Owner Mode";
+        btn.className = "text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 flex items-center gap-1.5 transition";
+        hideWrap.classList.remove("hidden"); hideWrap.classList.add("flex");
+        hint.innerHTML = 'Owner Mode active — tick checkboxes to add questions to your Exam Paper.';
+      } else {
+        lbl.textContent = "Student View";
+        btn.className = "text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 flex items-center gap-1.5 transition";
+        hideWrap.classList.add("hidden"); hideWrap.classList.remove("flex");
+        hint.innerHTML = 'Switch to <strong class="text-cyan-400">Owner Mode</strong> (top right) to pick questions for an exam paper.';
+      }
+      renderQuestions();
+      renderLectures();
+      renderBuilder();
+      updateStats();
+    }
+
+    // ==================== YOUTUBE LECTURES ====================
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function renderLectures() {
+      const addBox = document.getElementById("addLectureBox");
+      const badge = document.getElementById("lectureOwnerBadge");
+      addBox.classList.toggle("hidden", !state.isOwner);
+      badge.textContent = state.isOwner ? "Owner Edit Mode Active" : "Owner can add links";
+
+      const grid = document.getElementById("lecturesGrid");
+      grid.innerHTML = state.lectures.map(lec => {
+        const ytId = extractYouTubeId(lec.url);
+        const delBtn = state.isOwner ? `<button type="button" data-del-lec="${lec.id}" class="text-[11px] text-rose-400 hover:underline">Remove</button>` : "";
+        return `
+          <div class="d-subtle p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full d-accent-soft">${lec.tag || 'Lecture'}</span>
+                ${delBtn}
+              </div>
+              <div class="font-bold text-sm text-white leading-snug">${lec.title}</div>
+              ${ytId ? `<div class="aspect-video rounded-lg overflow-hidden border border-slate-700 bg-black"><iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytId}" title="${lec.title}" allowfullscreen></iframe></div>` :
+                `<div class="aspect-video rounded-lg border border-dashed border-slate-700 bg-slate-900/70 flex flex-col items-center justify-center text-center p-3">
+                  <span class="text-xs font-bold text-slate-300">YouTube Video Slot Ready</span>
+                  <span class="text-[11px] d-muted mt-1">${state.isOwner ? 'Paste your YouTube URL above to publish' : 'Lecture link will appear here once uploaded'}</span>
+                </div>`}
+            </div>
+            ${lec.url ? `<a href="${lec.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-cyan-400 hover:underline">Watch on YouTube &rarr;</a>` : `<span class="text-[11px] d-muted">${lec.duration || 'Scheduled'}</span>`}
+          </div>`;
+      }).join("");
+    }
+
+    document.getElementById("lecturesGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-lec]");
+      if (!btn) return;
+      state.lectures = state.lectures.filter(l => l.id !== btn.getAttribute("data-del-lec"));
+      persistState(); renderLectures();
+      showToast("Lecture removed.");
+    });
+
+    document.getElementById("addLectureBtn").addEventListener("click", () => {
+      const title = (document.getElementById("lecTitleInput").value || "").trim();
+      const url = (document.getElementById("lecUrlInput").value || "").trim();
+      if (!title) { showToast("Enter a lecture title."); return; }
+      state.lectures.unshift({ id: "L-" + Date.now(), title, url, duration: url ? "YouTube" : "Coming Soon", tag: "Uploaded" });
+      document.getElementById("lecTitleInput").value = "";
+      document.getElementById("lecUrlInput").value = "";
+      persistState(); renderLectures();
+      showToast("Lecture link added!");
+    });
+
+    // ==================== QUESTION BANK ====================
+    function renderQuestions() {
+      const list = document.getElementById("questionList");
+      const search = (document.getElementById("qSearch").value || "").toLowerCase().trim();
+      const examFilter = document.getElementById("qExamFilter").value;
+      const topicFilter = document.getElementById("qTopicFilter").value;
+      const hideUsed = state.isOwner && document.getElementById("hideUsedToggle").checked;
+      const usedMap = getUsedQuestionMap();
+
+      const filtered = QUESTIONS.filter(q => {
+        if (!state.includeJeeAdv && q.adv) return false;
+        if (examFilter !== "all" && !q.exams.includes(examFilter)) return false;
+        if (topicFilter !== "all" && q.topic !== topicFilter) return false;
+        if (hideUsed && usedMap[q.id]) return false;
+        if (search && !(q.text.toLowerCase().includes(search) || q.source.toLowerCase().includes(search) || q.id.toLowerCase().includes(search))) return false;
+        return true;
+      });
+
+      document.getElementById("qFilterSummary").textContent = `Showing ${filtered.length} of ${QUESTIONS.filter(q => state.includeJeeAdv || !q.adv).length} deduplicated questions`;
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="d-card p-6 text-center text-sm d-muted">No questions match your current filters.</div>`;
+        return;
+      }
+
+      const letters = ["(a)", "(b)", "(c)", "(d)"];
+      list.innerHTML = filtered.map(q => {
+        const isUsed = !!usedMap[q.id];
+        const inCart = state.cartIds.includes(q.id);
+        const revealed = !!state.revealedAnswers[q.id];
+        const userPick = state.userSelections[q.id];
+
+        let optsHtml = "";
+        if (q.type === "Numerical") {
+          optsHtml = `<div class="flex items-center gap-2 mt-3">
+            <input type="number" step="any" data-num-input="${q.id}" value="${userPick !== undefined ? userPick : ''}" placeholder="Enter numerical value" class="text-sm px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-44" />
+            <button type="button" data-check-num="${q.id}" class="text-xs font-bold px-3 py-1.5 rounded-lg d-accent-bg">Check</button>
+          </div>`;
+        } else {
+          optsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">` + q.options.map((opt, idx) => {
+            const isCorrect = Array.isArray(q.answer) ? q.answer.includes(idx) : q.answer === idx;
+            const isPicked = Array.isArray(userPick) ? userPick.includes(idx) : userPick === idx;
+            let cls = "border-slate-700 bg-slate-900/80 text-slate-200 hover:border-cyan-500/60";
+            if (revealed && isCorrect) cls = "border-emerald-500 bg-emerald-500/15 text-emerald-200";
+            else if (revealed && isPicked && !isCorrect) cls = "border-rose-500 bg-rose-500/15 text-rose-200";
+            else if (isPicked) cls = "border-cyan-400 bg-cyan-500/15 text-cyan-200";
+            return `<button type="button" data-pick-q="${q.id}" data-pick-opt="${idx}" class="text-left text-xs sm:text-sm px-3 py-2 rounded-lg border transition ${cls}">
+              <span class="font-bold mr-1">${letters[idx]}</span> ${opt}
+            </button>`;
+          }).join("") + `</div>`;
+        }
+
+        const ownerCb = state.isOwner ? `
+          <label class="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer ${inCart ? 'd-accent-bg' : 'd-subtle text-slate-300'}">
+            <input type="checkbox" data-cart-toggle="${q.id}" ${inCart ? 'checked' : ''} class="rounded cursor-pointer" />
+            <span>${inCart ? 'In Paper' : 'Add to Paper'}</span>
+          </label>` : "";
+
+        return `
+          <div class="d-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono-eq text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-cyan-300">${q.id}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full d-accent-soft">${q.topic}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${q.type}</span>
+                ${q.adv ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full adv-badge">JEE ADVANCED</span>' : ''}
+                ${isUsed ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">Used: ${usedMap[q.id].join(", ")}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] d-muted">${q.source}</span>
+                ${ownerCb}
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed text-slate-100">${q.text}</p>
+            ${optsHtml}
+            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-800">
+              <button type="button" data-toggle-sol="${q.id}" class="text-xs font-bold text-cyan-400 hover:underline">${revealed ? 'Hide Solution' : 'Show Answer & Solution'}</button>
+              <span class="text-[11px] d-muted">${q.exams.join(" • ")}</span>
+            </div>
+            ${revealed ? `<div class="mt-2.5 p-3 rounded-lg d-subtle text-xs leading-relaxed">
+              <div class="font-bold text-emerald-400 mb-1">Correct Answer: ${q.type === 'Numerical' ? q.numericAnswer : (Array.isArray(q.answer) ? q.answer.map(i => letters[i]).join(', ') : letters[q.answer])}</div>
+              <div class="text-slate-300">${q.explanation}</div>
+            </div>` : ''}
+          </div>`;
+      }).join("");
+    }
+
+    document.getElementById("questionList").addEventListener("click", (e) => {
+      const pick = e.target.closest("[data-pick-q]");
+      if (pick) {
+        const qid = pick.getAttribute("data-pick-q"), idx = Number(pick.getAttribute("data-pick-opt"));
+        const q = QUESTIONS.find(x => x.id === qid);
+        if (q.type === "Multiple Correct") {
+          const prev = Array.isArray(state.userSelections[qid]) ? [...state.userSelections[qid]] : [];
+          const p = prev.indexOf(idx);
+          if (p >= 0) prev.splice(p, 1); else prev.push(idx);
+          state.userSelections[qid] = prev;
+        } else {
+          state.userSelections[qid] = idx;
+          state.revealedAnswers[qid] = true;
+        }
+        renderQuestions(); return;
+      }
+      const numBtn = e.target.closest("[data-check-num]");
+      if (numBtn) {
+        const qid = numBtn.getAttribute("data-check-num");
+        const inp = document.querySelector(`[data-num-input="${qid}"]`);
+        if (inp) state.userSelections[qid] = inp.value;
+        state.revealedAnswers[qid] = true;
+        renderQuestions(); return;
+      }
+      const sol = e.target.closest("[data-toggle-sol]");
+      if (sol) {
+        const qid = sol.getAttribute("data-toggle-sol");
+        state.revealedAnswers[qid] = !state.revealedAnswers[qid];
+        renderQuestions();
+      }
+    });
+
+    document.getElementById("questionList").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-cart-toggle]");
+      if (!cb) return;
+      const qid = cb.getAttribute("data-cart-toggle");
+      if (cb.checked) { if (!state.cartIds.includes(qid)) state.cartIds.push(qid); }
+      else state.cartIds = state.cartIds.filter(id => id !== qid);
+      persistState(); updateStats(); renderQuestions();
+    });
+
+    // ==================== MOCK EXAM ====================
+    let examSession = null, examTimer = null;
+    function startExam(mode) {
+      clearInterval(examTimer);
+      let pool = [], cfg = { title: "", pos: 4, neg: 1, numNeg: 0, mins: 15, count: 15 };
+      if (mode === "NEET") { pool = QUESTIONS.filter(q => !q.adv && q.type !== "Numerical"); cfg = { title: "NEET (UG) Pattern", pos: 4, neg: 1, numNeg: 0, mins: 15, count: 15 }; }
+      else if (mode === "JEE_MAIN") { pool = QUESTIONS.filter(q => !q.adv && q.type !== "Assertion-Reason" && q.type !== "Statement I & II"); cfg = { title: "JEE (Main) Pattern", pos: 4, neg: 1, numNeg: 0, mins: 20, count: 15 }; }
+      else if (mode === "MHTCET") { pool = QUESTIONS.filter(q => !q.adv && q.type === "Single Correct"); cfg = { title: "MHT-CET Speed Pattern", pos: 1, neg: 0, numNeg: 0, mins: 12, count: 15 }; }
+      else { pool = QUESTIONS.filter(q => q.adv || q.exams.includes("JEE Main")); cfg = { title: "JEE ADVANCED Challenge", pos: 4, neg: 1, numNeg: 0, mins: 25, count: 10 }; }
+
+      examSession = { mode, cfg, questions: pool.slice(0, cfg.count), current: 0, answers: {}, timeLeft: cfg.mins * 60 };
+      document.getElementById("examSetup").classList.add("hidden");
+      document.getElementById("examResult").classList.add("hidden");
+      document.getElementById("examActive").classList.remove("hidden");
+      document.getElementById("examModeTitle").textContent = cfg.title;
+      document.getElementById("examMarkingBadge").textContent = `+${cfg.pos} / ${cfg.neg ? '−' + cfg.neg : '0'}`;
+      renderExamQ();
+      updateExamClock();
+      examTimer = setInterval(() => {
+        examSession.timeLeft--; updateExamClock();
+        if (examSession.timeLeft <= 0) finishExam();
+      }, 1000);
+    }
+    function updateExamClock() {
+      const m = Math.floor(Math.max(0, examSession.timeLeft) / 60), s = Math.max(0, examSession.timeLeft) % 60;
+      document.getElementById("examTimer").textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    function renderExamQ() {
+      const q = examSession.questions[examSession.current];
+      const ans = examSession.answers[q.id];
+      const letters = ["(a)", "(b)", "(c)", "(d)"];
+      const box = document.getElementById("examQuestionBox");
+      const inp = q.type === "Numerical"
+        ? `<input id="examNumInput" type="number" step="any" value="${ans !== undefined ? ans : ''}" placeholder="Enter numerical value" class="text-sm px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white w-56" />`
+        : `<div class="space-y-2">` + q.options.map((o, i) => {
+            const p = Array.isArray(ans) ? ans.includes(i) : ans === i;
+            return `<button type="button" data-exam-opt="${i}" class="w-full text-left text-sm px-3.5 py-2.5 rounded-lg border transition ${p ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200' : 'border-slate-700 bg-slate-900 text-slate-200'}"><strong class="mr-1.5">${letters[i]}</strong>${o}</button>`;
+          }).join("") + `</div>`;
+      box.innerHTML = `
+        <div class="flex justify-between text-xs d-muted"><span class="font-bold text-white">Question ${examSession.current + 1} / ${examSession.questions.length}</span><span>${q.type} ${q.adv ? '• JEE ADV' : ''}</span></div>
+        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${q.text}</p>
+        ${inp}
+        <div class="flex justify-between pt-3 border-t border-slate-800">
+          <button type="button" id="examPrevBtn" class="text-xs font-bold px-3 py-1.5 rounded-lg d-subtle" ${examSession.current === 0 ? 'disabled' : ''}>← Prev</button>
+          <button type="button" id="examClearBtn" class="text-xs font-bold text-rose-400 hover:underline">Clear</button>
+          <button type="button" id="examNextBtn" class="text-xs font-bold px-4 py-1.5 rounded-lg d-accent-bg">${examSession.current === examSession.questions.length - 1 ? 'Finish' : 'Next →'}</button>
+        </div>`;
+      document.getElementById("examPalette").innerHTML = examSession.questions.map((it, idx) => {
+        const has = examSession.answers[it.id] !== undefined && examSession.answers[it.id] !== "";
+        const cur = idx === examSession.current;
+        return `<button type="button" data-exam-jump="${idx}" class="h-9 rounded-lg text-xs font-bold border ${cur ? 'border-cyan-400 bg-cyan-400 text-slate-950' : has ? 'border-emerald-500 bg-emerald-500/20 text-emerald-300' : 'border-slate-700 bg-slate-900 text-slate-300'}">${idx + 1}</button>`;
+      }).join("");
+    }
+    document.getElementById("examQuestionBox").addEventListener("click", (e) => {
+      if (!examSession) return;
+      const q = examSession.questions[examSession.current];
+      const opt = e.target.closest("[data-exam-opt]");
+      if (opt) {
+        const i = Number(opt.getAttribute("data-exam-opt"));
+        if (q.type === "Multiple Correct") {
+          const prev = Array.isArray(examSession.answers[q.id]) ? [...examSession.answers[q.id]] : [];
+          const pos = prev.indexOf(i); if (pos >= 0) prev.splice(pos, 1); else prev.push(i);
+          examSession.answers[q.id] = prev;
+        } else examSession.answers[q.id] = i;
+        renderExamQ(); return;
+      }
+      if (e.target.id === "examPrevBtn" && examSession.current > 0) { examSession.current--; renderExamQ(); }
+      else if (e.target.id === "examNextBtn") { if (examSession.current < examSession.questions.length - 1) { examSession.current++; renderExamQ(); } else finishExam(); }
+      else if (e.target.id === "examClearBtn") { delete examSession.answers[q.id]; renderExamQ(); }
+    });
+    document.getElementById("examQuestionBox").addEventListener("input", (e) => {
+      if (e.target.id === "examNumInput" && examSession) examSession.answers[examSession.questions[examSession.current].id] = e.target.value;
+    });
+    document.getElementById("examPalette").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-exam-jump]"); if (!b || !examSession) return;
+      examSession.current = Number(b.getAttribute("data-exam-jump")); renderExamQ();
+    });
+    function finishExam() {
+      clearInterval(examTimer);
+      let score = 0, correct = 0, wrong = 0, unattempted = 0;
+      const max = examSession.questions.length * examSession.cfg.pos;
+      const rows = examSession.questions.map((q, idx) => {
+        const u = examSession.answers[q.id];
+        let st = "Unattempted";
+        if (u === undefined || u === "" || (Array.isArray(u) && !u.length)) unattempted++;
+        else if (q.type === "Numerical") {
+          if (Math.abs(Number(u) - q.numericAnswer) <= (q.tolerance || 0.05)) { correct++; score += examSession.cfg.pos; st = "Correct"; }
+          else { wrong++; score -= examSession.cfg.numNeg; st = "Wrong"; }
+        } else if (Array.isArray(q.answer)) {
+          if ([...u].sort().join(",") === [...q.answer].sort().join(",")) { correct++; score += examSession.cfg.pos; st = "Correct"; }
+          else { wrong++; score -= examSession.cfg.neg; st = "Wrong"; }
+        } else {
+          if (u === q.answer) { correct++; score += examSession.cfg.pos; st = "Correct"; }
+          else { wrong++; score -= examSession.cfg.neg; st = "Wrong"; }
+        }
+        const col = st === "Correct" ? "text-emerald-400" : st === "Wrong" ? "text-rose-400" : "d-muted";
+        return `<div class="d-subtle p-3 text-xs space-y-1"><div class="flex justify-between font-bold"><span class="text-white">Q${idx+1} (${q.id})</span><span class="${col}">${st}</span></div><div class="text-slate-200">${q.text}</div><div class="d-muted">${q.explanation}</div></div>`;
+      }).join("");
+      document.getElementById("examActive").classList.add("hidden");
+      const res = document.getElementById("examResult");
+      res.classList.remove("hidden");
+      res.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-3"><div><h2 class="text-lg font-extrabold text-white">${examSession.cfg.title} — Score Report</h2><p class="text-xs d-muted">Score: <strong class="text-cyan-400">${score} / ${max}</strong> • Correct: ${correct} • Wrong: ${wrong} • Unattempted: ${unattempted}</p></div><button type="button" id="retakeExamBtn" class="text-xs font-bold px-4 py-2 rounded-lg d-accent-bg">Back to Exam Modes</button></div><div class="space-y-2 max-h-[420px] overflow-y-auto pr-1">${rows}</div>`;
+      document.getElementById("retakeExamBtn").addEventListener("click", () => { res.classList.add("hidden"); document.getElementById("examSetup").classList.remove("hidden"); });
+    }
+
+    // ==================== OWNER PAPER BUILDER ====================
+    function renderBuilder() {
+      document.getElementById("builderLocked").classList.toggle("hidden", state.isOwner);
+      document.getElementById("builderUnlocked").classList.toggle("hidden", !state.isOwner);
+      if (!state.isOwner) return;
+
+      const marks = Math.max(1, Number(document.getElementById("paperMarksInput").value) || 4);
+      const sel = state.cartIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      document.getElementById("builderCartSummary").textContent = `${sel.length} questions selected • ${sel.length * marks} marks`;
+
+      document.getElementById("builderSelectedList").innerHTML = sel.length ? sel.map((q, i) => `
+        <div class="d-subtle p-2.5 flex justify-between items-start gap-2 text-xs">
+          <div><strong class="text-cyan-300">${i+1}. [${q.id}]</strong> ${q.text.slice(0, 95)}${q.text.length > 95 ? '...' : ''}</div>
+          <button type="button" data-remove-cart="${q.id}" class="text-rose-400 font-bold px-1.5">✕</button>
+        </div>`).join("") : `<div class="d-subtle p-4 text-center text-xs d-muted">No questions selected. Click <strong>Auto-Pick 10 Unused Qs</strong> or pick from the Question Bank.</div>`;
+
+      document.getElementById("savedPapersList").innerHTML = state.savedPapers.length ? state.savedPapers.map(p => `
+        <div class="d-subtle p-2.5 flex justify-between items-center text-xs">
+          <div><div class="font-bold text-white">${p.title}</div><div class="d-muted">${p.questionIds.length} Qs • ${p.date}</div></div>
+          <button type="button" data-delete-paper="${p.id}" class="text-rose-400 font-bold hover:underline">Forget</button>
+        </div>`).join("") : `<div class="text-xs d-muted italic">No papers saved yet.</div>`;
+
+      document.getElementById("approvedEmailsList").innerHTML = state.approvedEmails.map(em => `
+        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full d-subtle flex items-center gap-1.5">${em}
+          ${em !== state.ownerEmail ? `<button type="button" data-del-email="${em}" class="text-rose-400 font-bold">×</button>` : '<span class="text-emerald-400">(Owner)</span>'}
+        </span>`).join("");
+    }
+
+    function renderPrintablePaper(title, marks, qs) {
+      const area = document.getElementById("printablePaperArea");
+      const letters = ["(a)", "(b)", "(c)", "(d)"];
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div class="border-b border-slate-700 pb-3 flex justify-between items-start">
+          <div><h3 class="text-lg font-extrabold">${title}</h3><p class="text-xs d-muted">Physics • Dual Nature of Radiation &amp; Matter • ${qs.length} Questions</p></div>
+          <div class="text-xs font-bold">Total Marks: ${qs.length * marks}</div>
+        </div>
+        <div class="space-y-3 text-sm">${qs.map((q, i) => `<div><p><strong>Q${i+1}.</strong> ${q.text} <span class="text-xs d-muted">[${marks}M]</span></p>${q.options.length ? `<div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-1 pl-4 text-xs">${q.options.map((o, j) => `<div><strong>${letters[j]}</strong> ${o}</div>`).join("")}</div>` : `<div class="pl-4 mt-1 text-xs italic d-muted">Numerical Answer Type</div>`}</div>`).join("")}</div>
+        <div class="pt-4 mt-4 border-t border-slate-700"><div class="text-xs font-bold uppercase mb-2">Answer Key (Teacher Copy)</div><div class="flex flex-wrap gap-2 text-xs font-mono-eq">${qs.map((q, i) => {
+          const ans = q.type === "Numerical" ? q.numericAnswer : (Array.isArray(q.answer) ? q.answer.map(x => letters[x]).join(",") : letters[q.answer]);
+          return `<span class="px-2 py-0.5 rounded d-subtle">Q${i+1}: ${ans}</span>`;
+        }).join("")}</div></div>`;
+    }
+
+    document.getElementById("builderSelectedList").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-remove-cart]"); if (!b) return;
+      state.cartIds = state.cartIds.filter(id => id !== b.getAttribute("data-remove-cart"));
+      persistState(); updateStats(); renderBuilder();
+    });
+    document.getElementById("savedPapersList").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-delete-paper]"); if (!b) return;
+      state.savedPapers = state.savedPapers.filter(p => p.id !== b.getAttribute("data-delete-paper"));
+      persistState(); updateStats(); renderBuilder(); renderQuestions();
+    });
+    document.getElementById("approvedEmailsList").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-del-email]"); if (!b) return;
+      state.approvedEmails = state.approvedEmails.filter(x => x !== b.getAttribute("data-del-email"));
+      persistState(); renderBuilder();
+    });
+
+    // ==================== LAB 1 & LAB 2 SIMULATIONS ====================
+    let peAnimId = null, dbAnimId = null;
+    let photons = [], electrons = [], dbPhase = 0;
+
+    function wavelengthToHex(nm) {
+      if (nm < 380) return "#a855f7"; if (nm < 450) return "#6366f1";
+      if (nm < 495) return "#38bdf8"; if (nm < 570) return "#22c55e";
+      if (nm < 590) return "#eab308"; if (nm < 620) return "#f97316";
+      return "#ef4444";
+    }
+
+    function getPeParams() {
+      const phi = parseFloat(document.getElementById("simMetal").value);
+      const lambda = parseFloat(document.getElementById("simLambda").value);
+      const intensity = parseFloat(document.getElementById("simIntensity").value);
+      const voltage = parseFloat(document.getElementById("simVoltage").value);
+      const E = 1240 / lambda, Kmax = Math.max(0, E - phi), V0 = Kmax, lambda0 = 1240 / phi;
+      const Imax = intensity * 0.7;
+      let current = 0;
+      if (Kmax > 0 && voltage > -V0) current = Imax * (1 - Math.exp(-3.2 * Math.max(0, (voltage + V0) / (V0 + 1.2))));
+      return { phi, lambda, intensity, voltage, E, Kmax, V0, lambda0, current, Imax };
+    }
+
+    function updatePeReadouts() {
+      const p = getPeParams();
+      const band = p.lambda < 380 ? "UV" : p.lambda < 450 ? "Violet" : p.lambda < 495 ? "Blue" : p.lambda < 570 ? "Green" : p.lambda < 590 ? "Yellow" : p.lambda < 620 ? "Orange" : "Red";
+      document.getElementById("valLambda").textContent = `${p.lambda} nm (${band})`;
+      document.getElementById("valIntensity").textContent = `${p.intensity}%`;
+      document.getElementById("valVoltage").textContent = `${p.voltage >= 0 ? '+' : ''}${p.voltage.toFixed(2)} V`;
+      document.getElementById("outEnergy").textContent = `${p.E.toFixed(2)} eV`;
+      document.getElementById("outKmax").textContent = `${p.Kmax.toFixed(2)} eV`;
+      document.getElementById("outV0").textContent = `${p.V0.toFixed(2)} V`;
+      document.getElementById("outLambda0").textContent = `${Math.round(p.lambda0)} nm`;
+      document.getElementById("outCurrent").textContent = `${p.current.toFixed(1)} μA`;
+
+      const badge = document.getElementById("simStatusBadge");
+      if (p.Kmax <= 0) { badge.textContent = "Below Threshold (No Emission)"; badge.className = "absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40"; }
+      else if (p.voltage <= -p.V0) { badge.textContent = "Stopped by Retarding Voltage"; badge.className = "absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40"; }
+      else { badge.textContent = "Photoelectric Current Flowing"; badge.className = "absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"; }
+      drawIVGraph();
+    }
+
+    function drawIVGraph() {
+      const c = document.getElementById("ivCanvas"); if (!c) return;
+      const ctx = c.getContext("2d"), w = c.width, h = c.height, p = getPeParams();
+      ctx.clearRect(0, 0, w, h);
+      const padL = 32, padR = 16, padT = 14, padB = 22, pw = w - padL - padR, ph = h - padT - padB;
+      const xM = v => padL + ((v + 6) / 12) * pw, yM = cur => padT + ph - (cur / 75) * ph;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.moveTo(padL, yM(0)); ctx.lineTo(w - padR, yM(0)); ctx.moveTo(xM(0), padT); ctx.lineTo(xM(0), padT + ph); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter";
+      ctx.fillText("-6V", padL, h - 6); ctx.fillText("0V", xM(0) - 6, h - 6); ctx.fillText("+6V", w - padR - 18, h - 6);
+      if (p.Kmax > 0) {
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.2; ctx.beginPath();
+        let st = false;
+        for (let v = -6; v <= 6; v += 0.1) {
+          let cur = v > -p.V0 ? p.Imax * (1 - Math.exp(-3.2 * Math.max(0, (v + p.V0) / (p.V0 + 1.2)))) : 0;
+          if (!st) { ctx.moveTo(xM(v), yM(cur)); st = true; } else ctx.lineTo(xM(v), yM(cur));
+        }
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(xM(p.voltage), yM(p.current), 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function stepPeSim() {
+      const c = document.getElementById("peCanvas"); if (!c) return;
+      const ctx = c.getContext("2d"), w = c.width, h = c.height, p = getPeParams(), col = wavelengthToHex(p.lambda);
+      ctx.fillStyle = "#040812"; ctx.fillRect(0, 0, w, h);
+      const tx = w*0.14, ty = h*0.18, tw = w*0.72, th = h*0.64, cx = tx+26, ax = tx+tw-26, pt = ty+24, pb = ty+th-24;
+      ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 26); ctx.stroke();
+      ctx.fillStyle = col + "22"; ctx.beginPath(); ctx.moveTo(w*0.5-16, 10); ctx.lineTo(w*0.5+16, 10); ctx.lineTo(cx+6, pb); ctx.lineTo(cx+6, pt); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(cx-6, pt, 10, pb-pt);
+      ctx.fillStyle = p.voltage >= 0 ? "#22d3ee" : "#f87171"; ctx.fillRect(ax-4, pt, 10, pb-pt);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "11px Inter"; ctx.fillText("Cathode (C)", cx-22, ty+th+16); ctx.fillText(`Anode (${p.voltage>=0?'+':''}${p.voltage.toFixed(1)}V)`, ax-36, ty+th+16);
+
+      if (Math.random() < p.intensity / 180) photons.push({ x: w*0.5, y: 14, tx: cx+4, ty: pt+8+Math.random()*(pb-pt-16), prog: 0 });
+      for (let i = photons.length - 1; i >= 0; i--) {
+        const ph = photons[i]; ph.prog += 0.04;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ph.x+(ph.tx-ph.x)*ph.prog, ph.y+(ph.ty-ph.y)*ph.prog, 3, 0, Math.PI*2); ctx.fill();
+        if (ph.prog >= 1) {
+          if (p.Kmax > 0) electrons.push({ x: cx+8, y: ph.ty, vx: Math.sqrt(p.Kmax*(0.25+0.75*Math.random()))*2.4, vy: (Math.random()-0.5)*0.4 });
+          photons.splice(i, 1);
+        }
+      }
+      const acc = (p.voltage / (ax - cx)) * 5.8;
+      for (let i = electrons.length - 1; i >= 0; i--) {
+        const el = electrons[i]; el.vx += acc * 0.18; el.x += el.vx; el.y += el.vy;
+        ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(el.x, el.y, 3.2, 0, Math.PI*2); ctx.fill();
+        if (el.x >= ax-4 || el.x < cx+4 || el.y < ty+4 || el.y > ty+th-4) electrons.splice(i, 1);
+      }
+      peAnimId = requestAnimationFrame(stepPeSim);
+    }
+
+    // Lab 2: de Broglie / Bohr / Wave Packet
+    function updateDbReadouts() {
+      const part = document.getElementById("dbParticle").value;
+      const V = parseFloat(document.getElementById("dbVoltage").value);
+      const consts = { electron: 12.27, proton: 0.286, deuteron: 0.202, alpha: 0.101 };
+      const qMul = part === "alpha" ? 2 : 1;
+      const lam = consts[part] / Math.sqrt(V);
+      document.getElementById("dbValV").textContent = `${V} V`;
+      document.getElementById("dbOutLambda").textContent = `${lam.toFixed(3)} Å`;
+      document.getElementById("dbOutKE").textContent = `${V * qMul} eV`;
+
+      const n = parseFloat(document.getElementById("dbOrbitN").value);
+      document.getElementById("dbValN").textContent = `n = ${n}`;
+      const isInt = Math.abs(n - Math.round(n)) < 0.01;
+      const bStat = document.getElementById("dbBohrStatus");
+      bStat.textContent = isInt ? `Stable Standing Wave (2πr = ${n}λ — Allowed Orbit)` : `Destructive Interference (n = ${n} Forbidden!)`;
+      bStat.className = isInt
+        ? "text-xs font-bold px-3 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+        : "text-xs font-bold px-3 py-2 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30";
+
+      const sp = parseInt(document.getElementById("dbSpread").value, 10);
+      document.getElementById("dbValSpread").textContent = `${sp} mode${sp>1?'s':''}`;
+
+      const cap = document.getElementById("dbCaption");
+      if (state.dbMode === "particle") cap.textContent = `${part.toUpperCase()} @ ${V}V → λ = ${lam.toFixed(3)} Å (Ni spacing d = 0.91 Å)`;
+      else if (state.dbMode === "bohr") cap.textContent = isInt ? `Bohr Quantized Orbit: 2πr = ${n}λ (Constructive)` : `Non-integer n = ${n}: Wave destroys itself!`;
+      else cap.textContent = `Superposing ${sp} wavelengths: Δp ${sp > 10 ? 'large → Δx narrow (localized)' : 'small → Δx wide'}`;
+    }
+
+    function stepDbSim() {
+      const c = document.getElementById("dbCanvas"); if (!c) return;
+      const ctx = c.getContext("2d"), w = c.width, h = c.height;
+      ctx.fillStyle = "#040812"; ctx.fillRect(0, 0, w, h);
+      dbPhase += 0.06;
+
+      if (state.dbMode === "particle") {
+        const V = parseFloat(document.getElementById("dbVoltage").value);
+        const part = document.getElementById("dbParticle").value;
+        const kScale = (part === "electron" ? 0.025 : part === "proton" ? 0.09 : 0.12) * Math.sqrt(V / 100);
+        ctx.strokeStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(20, h/2); ctx.lineTo(w-20, h/2); ctx.stroke();
+        ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let x = 20; x < w - 20; x += 2) {
+          const y = h/2 + Math.sin(x * kScale - dbPhase * 1.4) * 58;
+          if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      } else if (state.dbMode === "bohr") {
+        const n = parseFloat(document.getElementById("dbOrbitN").value);
+        const isInt = Math.abs(n - Math.round(n)) < 0.01;
+        const cx = w/2, cy = h/2 - 8, R = Math.min(w, h) * 0.30;
+        ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = "rgba(148,163,184,0.28)"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = isInt ? "#34d399" : "#f87171"; ctx.lineWidth = 2.4; ctx.beginPath();
+        const maxTheta = isInt ? Math.PI * 2 : Math.PI * 4;
+        for (let a = 0; a <= maxTheta; a += 0.02) {
+          const r = R + Math.sin(n * a) * Math.cos(dbPhase) * 16;
+          const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      } else {
+        const modes = parseInt(document.getElementById("dbSpread").value, 10);
+        const center = (w * 0.2) + ((dbPhase * 18) % (w * 0.6));
+        ctx.strokeStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(20, h/2); ctx.lineTo(w-20, h/2); ctx.stroke();
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let x = 20; x < w - 20; x += 2) {
+          let sum = 0;
+          for (let m = 0; m < modes; m++) {
+            const k = 0.07 + (m - (modes - 1)/2) * 0.008;
+            sum += Math.cos(k * (x - center));
+          }
+          const y = h/2 - (sum / modes) * 75;
+          if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      dbAnimId = requestAnimationFrame(stepDbSim);
+    }
+
+    function resizeAllSimCanvases() {
+      ["peCanvas", "ivCanvas", "dbCanvas"].forEach(id => {
+        const c = document.getElementById(id);
+        if (!c || !c.parentElement) return;
+        c.width = c.parentElement.clientWidth || 520;
+        c.height = c.parentElement.clientHeight || 220;
+      });
+      drawIVGraph();
+    }
+    function stopAllSimLoops() {
+      if (peAnimId) { cancelAnimationFrame(peAnimId); peAnimId = null; }
+      if (dbAnimId) { cancelAnimationFrame(dbAnimId); dbAnimId = null; }
+    }
+    function startActiveSimLoop() {
+      stopAllSimLoops();
+      if (state.activeLab === 1) { updatePeReadouts(); peAnimId = requestAnimationFrame(stepPeSim); }
+      else { updateDbReadouts(); dbAnimId = requestAnimationFrame(stepDbSim); }
+    }
+
+    function selectLab(num) {
+      state.activeLab = num;
+      document.getElementById("labPanel1").classList.toggle("hidden", num !== 1);
+      document.getElementById("labPanel2").classList.toggle("hidden", num !== 2);
+      document.getElementById("labTab1").className = num === 1 ? "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold d-accent-bg flex items-center gap-1.5" : "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold d-subtle d-muted flex items-center gap-1.5";
+      document.getElementById("labTab2").className = num === 2 ? "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold d-accent-bg flex items-center gap-1.5" : "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold d-subtle d-muted flex items-center gap-1.5";
+      resizeAllSimCanvases();
+      startActiveSimLoop();
+    }
+
+    // ==================== WIRING ====================
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
+    document.getElementById("toggleJeeAdv").addEventListener("change", (e) => { state.includeJeeAdv = e.target.checked; persistState(); applyJeeAdvToggle(); });
+
+    document.getElementById("notesViewAll").addEventListener("click", () => {
+      document.querySelectorAll(".notes-prose").forEach(el => el.classList.remove("hidden"));
+      document.getElementById("notesViewAll").className = "px-3 py-1 rounded-lg d-accent-bg";
+      document.getElementById("notesViewFormulas").className = "px-3 py-1 rounded-lg d-subtle d-muted";
+    });
+    document.getElementById("notesViewFormulas").addEventListener("click", () => {
+      document.querySelectorAll(".notes-prose").forEach(el => el.classList.add("hidden"));
+      document.getElementById("notesViewFormulas").className = "px-3 py-1 rounded-lg d-accent-bg";
+      document.getElementById("notesViewAll").className = "px-3 py-1 rounded-lg d-subtle d-muted";
+    });
+
+    document.getElementById("labTab1").addEventListener("click", () => selectLab(1));
+    document.getElementById("labTab2").addEventListener("click", () => selectLab(2));
+    ["simMetal", "simLambda", "simIntensity", "simVoltage"].forEach(id => document.getElementById(id).addEventListener("input", updatePeReadouts));
+    document.getElementById("simResetBtn").addEventListener("click", () => {
+      document.getElementById("simMetal").value = "2.14"; document.getElementById("simLambda").value = "350";
+      document.getElementById("simIntensity").value = "70"; document.getElementById("simVoltage").value = "1.5";
+      photons = []; electrons = []; updatePeReadouts();
+    });
+
+    document.querySelectorAll(".db-mode-btn").forEach(b => b.addEventListener("click", () => {
+      state.dbMode = b.getAttribute("data-db-mode");
+      document.querySelectorAll(".db-mode-btn").forEach(x => {
+        const act = x.getAttribute("data-db-mode") === state.dbMode;
+        x.className = act ? "db-mode-btn px-3 py-1.5 rounded-lg d-accent-bg" : "db-mode-btn px-3 py-1.5 rounded-lg d-subtle d-muted";
+      });
+      document.getElementById("dbCtrlParticle").classList.toggle("hidden", state.dbMode !== "particle");
+      document.getElementById("dbCtrlBohr").classList.toggle("hidden", state.dbMode !== "bohr");
+      document.getElementById("dbCtrlPacket").classList.toggle("hidden", state.dbMode !== "packet");
+      updateDbReadouts();
+    }));
+    ["dbParticle", "dbVoltage", "dbOrbitN", "dbSpread"].forEach(id => document.getElementById(id).addEventListener("input", updateDbReadouts));
+    window.addEventListener("resize", () => { if (state.tab === "sim") resizeAllSimCanvases(); });
+
+    ["qSearch", "qExamFilter", "qTopicFilter", "hideUsedToggle"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderQuestions);
+      document.getElementById(id).addEventListener("change", renderQuestions);
+    });
+    document.querySelectorAll("[data-start-exam]").forEach(b => b.addEventListener("click", () => startExam(b.getAttribute("data-start-exam"))));
+    document.getElementById("examSubmitBtn").addEventListener("click", finishExam);
+
+    const loginModal = document.getElementById("loginModal");
+    document.getElementById("roleBtn").addEventListener("click", () => loginModal.classList.remove("hidden"));
+    document.getElementById("unlockFromBuilderBtn").addEventListener("click", () => loginModal.classList.remove("hidden"));
+    document.getElementById("closeLoginModal").addEventListener("click", () => loginModal.classList.add("hidden"));
+    document.getElementById("switchToStudentBtn").addEventListener("click", () => {
+      state.isOwner = false; persistState(); updateRoleUI(); loginModal.classList.add("hidden"); showToast("Switched to Student View.");
+    });
+    document.getElementById("switchToOwnerBtn").addEventListener("click", () => {
+      const em = (document.getElementById("ownerEmailInput").value || "").trim().toLowerCase();
+      if (em) { state.ownerEmail = em; if (!state.approvedEmails.includes(em)) state.approvedEmails.unshift(em); }
+      state.isOwner = true; persistState(); updateRoleUI(); loginModal.classList.add("hidden"); showToast("Owner Mode unlocked!");
+    });
+
+    document.getElementById("paperMarksInput").addEventListener("input", renderBuilder);
+    document.getElementById("goPickMoreBtn").addEventListener("click", () => switchTab("practice"));
+    document.getElementById("builderClearCart").addEventListener("click", () => { state.cartIds = []; persistState(); updateStats(); renderBuilder(); });
+    document.getElementById("builderQuickPick").addEventListener("click", () => {
+      const used = getUsedQuestionMap();
+      state.cartIds = QUESTIONS.filter(q => (state.includeJeeAdv || !q.adv) && !used[q.id]).slice(0, 10).map(q => q.id);
+      persistState(); updateStats(); renderBuilder(); showToast(`Auto-picked ${state.cartIds.length} unused questions.`);
+    });
+    document.getElementById("savePaperBtn").addEventListener("click", () => {
+      if (!state.cartIds.length) { showToast("Select at least 1 question first."); return; }
+      const title = (document.getElementById("paperTitleInput").value || "Physics Test").trim();
+      const marks = Math.max(1, Number(document.getElementById("paperMarksInput").value) || 4);
+      const qs = state.cartIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      state.savedPapers.unshift({ id: "P-" + Date.now(), title, date: new Date().toLocaleDateString(), marksPerQ: marks, questionIds: [...state.cartIds] });
+      persistState(); updateStats(); renderBuilder(); renderQuestions();
+      renderPrintablePaper(title, marks, qs);
+      showToast(`Saved "${title}" — ${qs.length} questions tagged as Used!`);
+    });
+    document.getElementById("printPaperBtn").addEventListener("click", () => {
+      const area = document.getElementById("printablePaperArea");
+      if (area.classList.contains("hidden")) {
+        if (!state.cartIds.length) { showToast("Select questions first."); return; }
+        renderPrintablePaper(document.getElementById("paperTitleInput").value || "Physics Test", Math.max(1, Number(document.getElementById("paperMarksInput").value) || 4), state.cartIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean));
+      }
+      window.print();
+    });
+    document.getElementById("copyLatexBtn").addEventListener("click", () => {
+      if (!state.cartIds.length) { showToast("Select questions first."); return; }
+      const title = (document.getElementById("paperTitleInput").value || "Physics Test").trim();
+      const qs = state.cartIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const tex = `\\section*{${title}}\n\\begin{enumerate}\n` + qs.map(q => `  \\item ${q.text}` + (q.options.length ? "\n  \\\\ " + q.options.map((o, i) => `(${String.fromCharCode(97+i)}) ${o}`).join(" \\quad ") : " \\textit{[Numerical]}")).join("\n") + `\n\\end{enumerate}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tex).then(() => showToast("LaTeX copied!")).catch(() => fallbackCopy(tex));
+      else fallbackCopy(tex);
+    });
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("LaTeX copied!"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    document.getElementById("resetMemoryBtn").addEventListener("click", () => {
+      state.savedPapers = []; persistState(); updateStats(); renderBuilder(); renderQuestions(); showToast("Used-question history cleared.");
+    });
+    document.getElementById("addEmailBtn").addEventListener("click", () => {
+      const inp = document.getElementById("approvedEmailInput"), em = (inp.value || "").trim().toLowerCase();
+      if (!em || !em.includes("@")) { showToast("Enter a valid email."); return; }
+      if (!state.approvedEmails.includes(em)) state.approvedEmails.push(em);
+      inp.value = ""; persistState(); renderBuilder(); showToast(`Approved ${em}.`);
+    });
+
+    // Init
+    document.getElementById("toggleJeeAdv").checked = state.includeJeeAdv;
+    applyJeeAdvToggle();
+    updateRoleUI();
+    switchTab("notes");
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
